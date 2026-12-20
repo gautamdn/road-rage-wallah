@@ -5,7 +5,9 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            MumbaiBackdrop()
+            if gameState.phase != .playing && gameState.phase != .paused {
+                MumbaiBackdrop()
+            }
             switch gameState.phase {
             case .modeSelect:
                 ModeSelectView()
@@ -34,43 +36,49 @@ struct ContentView: View {
 
     private var pauseOverlay: some View {
         ZStack {
-            Color.black.opacity(0.45).ignoresSafeArea()
+            Color.black.opacity(0.5).ignoresSafeArea()
             VStack(spacing: 16) {
-                Text("Lunch Break")
-                    .font(.system(size: 32, weight: .heavy, design: .rounded))
+                Text("LUNCH BREAK")
+                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .tracking(2.4)
+                    .foregroundColor(ArcadeTheme.wallahGold)
+                Text("Dabbas Holding")
+                    .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
-                Text("The dabbas are holding steady.")
+                Text("The tiffin stack is steady. Ride when you are ready.")
                     .font(.system(.body, design: .rounded))
                     .foregroundColor(.white.opacity(0.85))
+                    .multilineTextAlignment(.center)
                 Button("Keep Riding") {
                     gameState.resumeRun()
                 }
-                .buttonStyle(ArcadeButtonStyle(fill: Color(red: 1.0, green: 0.55, blue: 0.16)))
+                .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.marigold))
                 Button("Back to Modes") {
                     gameState.showModeSelect()
                 }
-                .buttonStyle(ArcadeButtonStyle(fill: Color(red: 0.22, green: 0.55, blue: 0.72)))
+                .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.duskPlum))
             }
             .padding(28)
             .background(
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(Color(red: 0.12, green: 0.16, blue: 0.22).opacity(0.92))
+                    .fill(ArcadeTheme.navyGlass.opacity(0.94))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .stroke(ArcadeTheme.wallahGold.opacity(0.35), lineWidth: 1.5)
+                    )
             )
+            .padding(.horizontal, 28)
         }
     }
 }
 
 struct MumbaiBackdrop: View {
     var body: some View {
-        LinearGradient(
-            colors: [
-                Color(red: 0.45, green: 0.78, blue: 0.96),
-                Color(red: 1.00, green: 0.78, blue: 0.42),
-                Color(red: 0.98, green: 0.55, blue: 0.38)
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        ZStack(alignment: .bottom) {
+            ArcadeTheme.homeGradient
+            MumbaiSkylineSilhouette()
+                .frame(height: 150)
+        }
         .ignoresSafeArea()
     }
 }

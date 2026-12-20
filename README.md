@@ -6,7 +6,7 @@ No third-party packages. Swift 5.9. Portrait iPhone and iPad.
 
 ## Stage 1 — Dabbawala Dash (Mumbai)
 
-Ride a dabbawala bicycle down a three-lane Mumbai street with a wobbling tower of steel tiffins.
+Ride a dabbawala bicycle down a three-lane Mumbai street with a wobbling 4-tier steel tiffin stack. The home screen, HUD, and SceneKit world use a Mumbai twilight-to-marigold arcade look with Art Deco storefronts, Kaali-Peeli taxis, and cutting-chai boosts.
 
 - Swipe left / right to change lanes
 - Swipe up to jump potholes, monsoon puddles, and handcarts
@@ -64,7 +64,7 @@ RoadRageWallah/
   Modes/
     DabbawalaDash/              Fully playable Stage 1 mode
     UpcomingModes.swift         Stage 2 / Stage 3 metadata
-  Views/                        Mode select, SceneKit host, HUD, game over, leaderboard
+  Views/                        Mode select, SceneKit host, HUD, game over, leaderboard, arcade theme
 RoadRageWallahTests/            Balance, scoring, lanes, leaderboard
 ```
 

@@ -11,7 +11,7 @@ struct SceneKitGameView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
-        view.backgroundColor = MumbaiPalette.sky
+        view.backgroundColor = UIColor(hex: 0x5EB6F0)
         view.antialiasingMode = .multisampling4X
         view.preferredFramesPerSecond = 60
         view.rendersContinuously = true

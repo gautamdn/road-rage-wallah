@@ -28,8 +28,9 @@ final class GameState: ObservableObject {
     @Published var distanceMeters: Int = 0
     @Published var combo: Int = 1
     @Published var bestCombo: Int = 1
-    @Published var tiffinsRemaining: Int = 5
+    @Published var tiffinsRemaining: Int = 4
     @Published var wobbleNormalized: Double = 0
+    @Published var balanceSigned: Double = 0
     @Published var chaiBoostCharge: Double = 0
     @Published var chaiBoostActive: Bool = false
     @Published var chaiBoostRemaining: Double = 0
@@ -108,6 +109,7 @@ final class GameState: ObservableObject {
         bestCombo: Int,
         tiffinsRemaining: Int,
         wobbleNormalized: Double,
+        balanceSigned: Double,
         chaiBoostCharge: Double,
         chaiBoostActive: Bool,
         chaiBoostRemaining: Double,
@@ -120,6 +122,7 @@ final class GameState: ObservableObject {
         self.bestCombo = bestCombo
         self.tiffinsRemaining = tiffinsRemaining
         self.wobbleNormalized = wobbleNormalized
+        self.balanceSigned = balanceSigned
         self.chaiBoostCharge = chaiBoostCharge
         self.chaiBoostActive = chaiBoostActive
         self.chaiBoostRemaining = chaiBoostRemaining
@@ -148,8 +151,9 @@ final class GameState: ObservableObject {
         distanceMeters = 0
         combo = 1
         bestCombo = 1
-        tiffinsRemaining = 5
+        tiffinsRemaining = 4
         wobbleNormalized = 0
+        balanceSigned = 0
         chaiBoostCharge = 0
         chaiBoostActive = false
         chaiBoostRemaining = 0

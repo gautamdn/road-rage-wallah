@@ -55,44 +55,58 @@ struct RunScoring: Equatable {
 }
 
 enum MumbaiPalette {
-    static let sky = UIColor(red: 0.45, green: 0.78, blue: 0.96, alpha: 1)
-    static let fog = UIColor(red: 0.62, green: 0.84, blue: 0.95, alpha: 1)
-    static let asphalt = UIColor(red: 0.28, green: 0.30, blue: 0.34, alpha: 1)
-    static let lanePaint = UIColor(red: 0.98, green: 0.90, blue: 0.42, alpha: 1)
-    static let curb = UIColor(red: 0.93, green: 0.86, blue: 0.72, alpha: 1)
-    static let sidewalk = UIColor(red: 0.86, green: 0.78, blue: 0.66, alpha: 1)
-    static let palmTrunk = UIColor(red: 0.55, green: 0.36, blue: 0.20, alpha: 1)
-    static let palmLeaf = UIColor(red: 0.22, green: 0.68, blue: 0.34, alpha: 1)
-    static let lamp = UIColor(red: 0.18, green: 0.20, blue: 0.24, alpha: 1)
-    static let lampGlow = UIColor(red: 1.00, green: 0.92, blue: 0.55, alpha: 1)
-    static let steel = UIColor(red: 0.78, green: 0.82, blue: 0.86, alpha: 1)
-    static let steelLid = UIColor(red: 0.62, green: 0.66, blue: 0.72, alpha: 1)
-    static let kurta = UIColor(red: 0.96, green: 0.95, blue: 0.90, alpha: 1)
-    static let skin = UIColor(red: 0.76, green: 0.52, blue: 0.34, alpha: 1)
-    static let bikeFrame = UIColor(red: 0.12, green: 0.13, blue: 0.16, alpha: 1)
-    static let saffron = UIColor(red: 1.00, green: 0.55, blue: 0.16, alpha: 1)
-    static let taxiBlack = UIColor(red: 0.08, green: 0.08, blue: 0.09, alpha: 1)
-    static let taxiYellow = UIColor(red: 0.98, green: 0.82, blue: 0.12, alpha: 1)
-    static let pothole = UIColor(red: 0.12, green: 0.11, blue: 0.10, alpha: 1)
-    static let puddle = UIColor(red: 0.28, green: 0.52, blue: 0.78, alpha: 0.78)
-    static let chai = UIColor(red: 0.72, green: 0.38, blue: 0.16, alpha: 1)
-    static let lock = UIColor(red: 0.35, green: 0.72, blue: 0.78, alpha: 1)
-    static let lunch = UIColor(red: 0.92, green: 0.32, blue: 0.42, alpha: 1)
+    static let sky = UIColor(hex: 0x5EB6F0)
+    static let skyHorizon = UIColor(hex: 0xF7D48A)
+    static let fog = UIColor(hex: 0xC9E6F8)
+    static let asphalt = UIColor(hex: 0x3A3D45)
+    static let lanePaint = UIColor(white: 0.96, alpha: 1)
+    static let curb = UIColor(hex: 0xE8D7B0)
+    static let sidewalk = UIColor(hex: 0xD9C7A4)
+    static let palmTrunk = UIColor(hex: 0x8A5A32)
+    static let palmLeaf = UIColor(hex: 0x2FA34A)
+    static let lamp = UIColor(hex: 0x2A2E36)
+    static let lampGlow = UIColor(hex: 0xFFE9A0)
+    static let steel = UIColor(hex: 0xD5DCE4)
+    static let steelLid = UIColor(hex: 0x9AA3B0)
+    static let steelSeam = UIColor(hex: 0x4E5662)
+    static let kurta = UIColor(hex: 0xF7F4EC)
+    static let pajama = UIColor(hex: 0xF3EFE4)
+    static let gandhiCap = UIColor(hex: 0xF8F6F0)
+    static let skin = UIColor(hex: 0xC48454)
+    static let bikeFrame = UIColor(hex: 0x14161A)
+    static let wood = UIColor(hex: 0x8B5A2B)
+    static let saffron = UIColor(hex: 0xF59E2D)
+    static let taxiBlack = UIColor(hex: 0x121214)
+    static let taxiYellow = UIColor(hex: 0xF5C518)
+    static let pothole = UIColor(hex: 0x1C1A18)
+    static let puddle = UIColor(hex: 0x4AA0D8, alpha: 0.82)
+    static let chai = UIColor(hex: 0xD4842A)
+    static let chaiGlow = UIColor(hex: 0xFFB82E)
+    static let lock = UIColor(hex: 0x5AD0D8)
+    static let lunch = UIColor(hex: 0xF25B6A)
+    static let cloud = UIColor(white: 0.98, alpha: 1)
 
     static let storefronts: [UIColor] = [
-        UIColor(red: 0.98, green: 0.72, blue: 0.70, alpha: 1),
-        UIColor(red: 0.70, green: 0.88, blue: 0.78, alpha: 1),
-        UIColor(red: 0.99, green: 0.86, blue: 0.52, alpha: 1),
-        UIColor(red: 0.72, green: 0.80, blue: 0.96, alpha: 1),
-        UIColor(red: 0.96, green: 0.74, blue: 0.86, alpha: 1),
-        UIColor(red: 0.78, green: 0.90, blue: 0.92, alpha: 1)
+        UIColor(hex: 0xF6E27A), // butter yellow
+        UIColor(hex: 0xD36A4A), // terracotta
+        UIColor(hex: 0xF4B6C8), // pastel pink
+        UIColor(hex: 0xC9B6E4), // lavender
+        UIColor(hex: 0xA9DCC8)  // mint
     ]
 
     static let awnings: [UIColor] = [
-        UIColor(red: 0.92, green: 0.28, blue: 0.32, alpha: 1),
-        UIColor(red: 0.18, green: 0.62, blue: 0.58, alpha: 1),
-        UIColor(red: 0.96, green: 0.62, blue: 0.18, alpha: 1),
-        UIColor(red: 0.42, green: 0.38, blue: 0.82, alpha: 1)
+        UIColor(hex: 0xE23B3B),
+        UIColor(hex: 0x1F9A78),
+        UIColor(hex: 0xF59E2D),
+        UIColor(hex: 0x5B4FCF)
+    ]
+
+    static let bunting: [UIColor] = [
+        UIColor(hex: 0xF59E2D),
+        UIColor(hex: 0xE23B4A),
+        UIColor(hex: 0x2FCB6A),
+        UIColor(hex: 0x3D8BFF),
+        UIColor(hex: 0xFFB82E)
     ]
 }
 
@@ -136,11 +150,11 @@ final class DabbawalaDashMode: PlayableGameMode {
 
     let id = DabbawalaDashMode.modeId
     let title = "Dabbawala Dash"
-    let subtitle = "Balance the lunch dabbas through Mumbai traffic."
+    let subtitle = "Balance the tiffin stack"
     let city = "Mumbai"
     let stageLabel = "Stage 1"
     let isPlayable = true
-    let accent = Color(red: 1.0, green: 0.55, blue: 0.16)
+    let accent = Color(hex: 0xFFB82E)
 
     let spawnWeights = DabbawalaSpawnWeights()
     let baseSpeed: Float = 13.5
@@ -173,6 +187,7 @@ final class DabbawalaDashSession: GameSession {
     private let streetBuilder = MumbaiStreetBuilder()
     private var streetSegments: [SCNNode] = []
     private var livePickups: [MumbaiObstacleNode] = []
+    private var clouds: [SCNNode] = []
 
     private var balance = TiffinBalanceSystem()
     private var scoring = RunScoring()
@@ -280,29 +295,42 @@ final class DabbawalaDashSession: GameSession {
     }
 
     private func configureScene() {
-        scene.background.contents = MumbaiPalette.sky
+        scene.background.contents = MumbaiSignage.skyGradientImage()
         scene.fogColor = MumbaiPalette.fog
-        scene.fogStartDistance = 28
-        scene.fogEndDistance = 92
-        scene.fogDensityExponent = 1.1
+        scene.fogStartDistance = 34
+        scene.fogEndDistance = 108
+        scene.fogDensityExponent = 1.05
 
         let ambient = SCNNode()
         ambient.light = SCNLight()
         ambient.light?.type = .ambient
-        ambient.light?.color = UIColor(white: 0.72, alpha: 1)
+        ambient.light?.color = UIColor(red: 0.78, green: 0.82, blue: 0.90, alpha: 1)
+        ambient.light?.intensity = 420
         scene.rootNode.addChildNode(ambient)
 
         let sun = SCNNode()
         sun.light = SCNLight()
         sun.light?.type = .directional
-        sun.light?.color = UIColor(red: 1, green: 0.96, blue: 0.86, alpha: 1)
-        sun.light?.intensity = 1100
-        sun.eulerAngles = SCNVector3(-0.9, 0.45, 0)
+        sun.light?.color = UIColor(red: 1, green: 0.95, blue: 0.82, alpha: 1)
+        sun.light?.intensity = 1250
+        sun.light?.castsShadow = true
+        sun.light?.shadowRadius = 4
+        sun.light?.shadowSampleCount = 8
+        sun.eulerAngles = SCNVector3(-0.95, 0.42, 0)
         scene.rootNode.addChildNode(sun)
 
+        let fill = SCNNode()
+        fill.light = SCNLight()
+        fill.light?.type = .directional
+        fill.light?.color = UIColor(red: 0.72, green: 0.82, blue: 1.0, alpha: 1)
+        fill.light?.intensity = 280
+        fill.eulerAngles = SCNVector3(-0.2, -0.8, 0)
+        scene.rootNode.addChildNode(fill)
+
         cameraNode.camera = SCNCamera()
-        cameraNode.camera?.zFar = 140
+        cameraNode.camera?.zFar = 160
         cameraNode.camera?.fieldOfView = 58
+        cameraNode.camera?.wantsHDR = true
         cameraNode.position = SCNVector3(0, 5.4, 9.2)
         cameraNode.look(at: SCNVector3(0, 1.1, -8))
         scene.rootNode.addChildNode(cameraNode)
@@ -311,6 +339,25 @@ final class DabbawalaDashSession: GameSession {
         scene.rootNode.addChildNode(bike)
 
         streetBuilder.populate(into: scene.rootNode, segments: &streetSegments)
+        populateClouds()
+    }
+
+    private func populateClouds() {
+        clouds.removeAll()
+        let placements: [(Float, Float, Float, Float)] = [
+            (-10, 11.5, -28, 1.1),
+            (8, 13.2, -46, 1.35),
+            (-4, 12.4, -68, 0.95),
+            (12, 14.0, -86, 1.2),
+            (-14, 12.8, -18, 0.85)
+        ]
+        for (index, item) in placements.enumerated() {
+            let cloud = MumbaiSignage.makeCloud(scale: item.3)
+            cloud.name = "cloud-\(index)"
+            cloud.position = SCNVector3(item.0, item.1, item.2)
+            scene.rootNode.addChildNode(cloud)
+            clouds.append(cloud)
+        }
     }
 
     private func handleInput() {
@@ -381,6 +428,16 @@ final class DabbawalaDashSession: GameSession {
             }
             return false
         }
+        for cloud in clouds {
+            cloud.position.x += dt * 0.55
+            cloud.position.z += dz * 0.18
+            if cloud.position.x > 18 {
+                cloud.position.x = -18
+            }
+            if cloud.position.z > 12 {
+                cloud.position.z = -90
+            }
+        }
     }
 
     private func updateBike(dt: Float) {
@@ -420,6 +477,10 @@ final class DabbawalaDashSession: GameSession {
         for pickup in livePickups where !pickup.consumed {
             let sameLane = pickup.lane == lane && abs(pickup.position.x - bike.position.x) < 1.15
             let close = abs(pickup.position.z - bike.position.z) < pickup.hitDepth
+            let near = abs(pickup.position.z - bike.position.z) < pickup.hitDepth + 0.85
+            if pickup.kind == .monsoonPuddle, sameLane, near {
+                pickup.splashIfNeeded()
+            }
             guard sameLane, close else { continue }
             resolve(pickup)
         }
@@ -433,6 +494,7 @@ final class DabbawalaDashSession: GameSession {
             pickup.opacity = 0.35
             balance.applyPothole()
         case .monsoonPuddle:
+            pickup.splashIfNeeded()
             if isAirborne { return }
             pickup.consumed = true
             pickup.opacity = 0.4
@@ -483,6 +545,7 @@ final class DabbawalaDashSession: GameSession {
                 bestCombo: self.scoring.bestCombo,
                 tiffinsRemaining: self.balance.tiffinsRemaining,
                 wobbleNormalized: Double(self.balance.normalizedWobble),
+                balanceSigned: Double(self.balance.signedNormalizedTilt),
                 chaiBoostCharge: Double(self.chaiCharge),
                 chaiBoostActive: self.chaiTimer > 0,
                 chaiBoostRemaining: Double(self.chaiTimer),
@@ -501,6 +564,7 @@ final class DabbawalaDashSession: GameSession {
             scoring.bestCombo,
             balance.tiffinsRemaining,
             Double(balance.normalizedWobble),
+            Double(balance.signedNormalizedTilt),
             Double(chaiCharge),
             chaiTimer > 0,
             Double(chaiTimer),
@@ -516,11 +580,12 @@ final class DabbawalaDashSession: GameSession {
                 bestCombo: snapshot.3,
                 tiffinsRemaining: snapshot.4,
                 wobbleNormalized: snapshot.5,
-                chaiBoostCharge: snapshot.6,
-                chaiBoostActive: snapshot.7,
-                chaiBoostRemaining: snapshot.8,
-                dabbaLockRemaining: snapshot.9,
-                lunchRushRemaining: snapshot.10
+                balanceSigned: snapshot.6,
+                chaiBoostCharge: snapshot.7,
+                chaiBoostActive: snapshot.8,
+                chaiBoostRemaining: snapshot.9,
+                dabbaLockRemaining: snapshot.10,
+                lunchRushRemaining: snapshot.11
             )
         }
     }
