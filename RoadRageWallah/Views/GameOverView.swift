@@ -5,23 +5,20 @@ struct GameOverView: View {
     @State private var submitted = false
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 14) {
             Text("RUN OVER")
-                .font(.system(size: 16, weight: .bold, design: .rounded))
-                .tracking(3)
-                .foregroundColor(Color(red: 0.22, green: 0.28, blue: 0.34))
-            Text(gameState.rankTitle)
-                .font(.system(size: 34, weight: .black, design: .rounded))
-                .foregroundColor(Color(red: 0.90, green: 0.32, blue: 0.22))
-                .multilineTextAlignment(.center)
+                .font(.system(size: 14, weight: .black, design: .rounded))
+                .tracking(2.6)
+                .foregroundColor(Color.white.opacity(0.86))
+            MumbaiRankBadge(title: gameState.rankTitle)
             Text(gameState.crashReason)
-                .font(.system(.body, design: .rounded))
-                .foregroundColor(Color(red: 0.24, green: 0.30, blue: 0.36))
+                .font(.system(.body, design: .rounded).weight(.semibold))
+                .foregroundColor(.white.opacity(0.9))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
 
             VStack(spacing: 10) {
-                statRow("Score", "\(gameState.lastRun?.score ?? gameState.score)")
+                statRow("Score", ScoreFormat.grouped(gameState.lastRun?.score ?? gameState.score))
                 statRow("Distance", "\(gameState.lastRun?.distanceMeters ?? gameState.distanceMeters) m")
                 statRow("Tiffins left", "\(gameState.lastRun?.tiffinsRemaining ?? gameState.tiffinsRemaining)")
                 statRow("Best combo", "x\(gameState.lastRun?.bestCombo ?? gameState.bestCombo)")
@@ -29,7 +26,11 @@ struct GameOverView: View {
             .padding(16)
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Color.white.opacity(0.9))
+                    .fill(ArcadeTheme.cream.opacity(0.94))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(ArcadeTheme.wallahGold.opacity(0.7), lineWidth: 1.5)
+                    )
             )
             .padding(.horizontal, 24)
 
@@ -42,7 +43,7 @@ struct GameOverView: View {
                 gameState.submitLastRun()
                 submitted = true
             }
-            .buttonStyle(ArcadeButtonStyle(fill: Color(red: 0.18, green: 0.58, blue: 0.52)))
+            .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.playGreenDeep))
             .padding(.horizontal, 24)
             .disabled(submitted)
 
@@ -50,23 +51,23 @@ struct GameOverView: View {
                 submitted = false
                 gameState.startRun(modeId: gameState.selectedModeId)
             }
-            .buttonStyle(ArcadeButtonStyle(fill: Color(red: 1.0, green: 0.55, blue: 0.16)))
+            .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.marigold))
             .padding(.horizontal, 24)
 
             HStack(spacing: 12) {
                 Button("Leaderboard") {
                     gameState.showLeaderboard()
                 }
-                .buttonStyle(ArcadeButtonStyle(fill: Color(red: 0.22, green: 0.48, blue: 0.72)))
+                .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.duskPlum))
                 Button("Modes") {
                     gameState.showModeSelect()
                 }
-                .buttonStyle(ArcadeButtonStyle(fill: Color(red: 0.38, green: 0.40, blue: 0.48)))
+                .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.navyGlass))
             }
             .padding(.horizontal, 24)
             Spacer()
         }
-        .padding(.top, 36)
+        .padding(.top, 28)
     }
 
     private func statRow(_ title: String, _ value: String) -> some View {
@@ -77,6 +78,6 @@ struct GameOverView: View {
             Text(value)
                 .font(.system(.title3, design: .rounded).weight(.black))
         }
-        .foregroundColor(Color(red: 0.16, green: 0.20, blue: 0.26))
+        .foregroundColor(ArcadeTheme.ink)
     }
 }

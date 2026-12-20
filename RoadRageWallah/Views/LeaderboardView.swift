@@ -10,18 +10,19 @@ struct LeaderboardView: View {
     var body: some View {
         VStack(spacing: 16) {
             Text("MUMBAI BOARD")
-                .font(.system(size: 16, weight: .bold, design: .rounded))
-                .tracking(3)
-                .foregroundColor(Color(red: 0.22, green: 0.28, blue: 0.34))
+                .font(.system(size: 14, weight: .black, design: .rounded))
+                .tracking(2.4)
+                .foregroundColor(ArcadeTheme.wallahGold)
             Text("Dabbawala Dash")
                 .font(.system(size: 32, weight: .black, design: .rounded))
-                .foregroundColor(Color(red: 0.90, green: 0.32, blue: 0.22))
+                .foregroundColor(.white)
+                .shadow(color: Color.black.opacity(0.3), radius: 0, y: 3)
 
             if entries.isEmpty {
                 Text("No lunch runs yet. Keep the dabbas stacked and claim Churchgate.")
-                    .font(.system(.body, design: .rounded))
+                    .font(.system(.body, design: .rounded).weight(.semibold))
                     .multilineTextAlignment(.center)
-                    .foregroundColor(Color(red: 0.24, green: 0.30, blue: 0.36))
+                    .foregroundColor(.white.opacity(0.9))
                     .padding(.horizontal, 28)
                     .padding(.top, 24)
             } else {
@@ -31,22 +32,24 @@ struct LeaderboardView: View {
                             HStack {
                                 Text("#\(index + 1)")
                                     .font(.system(.headline, design: .rounded).weight(.black))
+                                    .foregroundColor(ArcadeTheme.marigold)
                                     .frame(width: 42, alignment: .leading)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(entry.playerName)
                                         .font(.system(.headline, design: .rounded).weight(.bold))
                                     Text("\(entry.rankTitle) · \(entry.distanceMeters)m · \(entry.tiffinsRemaining) dabbas")
                                         .font(.system(.caption, design: .rounded))
-                                        .foregroundColor(.secondary)
+                                        .foregroundColor(ArcadeTheme.ink.opacity(0.65))
                                 }
                                 Spacer()
-                                Text("\(entry.score)")
+                                Text(ScoreFormat.grouped(entry.score))
                                     .font(.system(.title3, design: .rounded).weight(.black))
                             }
+                            .foregroundColor(ArcadeTheme.ink)
                             .padding(12)
                             .background(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(Color.white.opacity(0.9))
+                                    .fill(ArcadeTheme.cream.opacity(0.94))
                             )
                         }
                     }
@@ -58,7 +61,7 @@ struct LeaderboardView: View {
             Button("Back") {
                 gameState.showModeSelect()
             }
-            .buttonStyle(ArcadeButtonStyle(fill: Color(red: 0.22, green: 0.48, blue: 0.72)))
+            .buttonStyle(ArcadeButtonStyle(fill: ArcadeTheme.duskPlum))
             .padding(.horizontal, 24)
             .padding(.bottom, 20)
         }
