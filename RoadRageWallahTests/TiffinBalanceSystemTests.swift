@@ -4,9 +4,10 @@ import XCTest
 final class TiffinBalanceSystemTests: XCTestCase {
     func testStartsStackedAndUpright() {
         let system = TiffinBalanceSystem()
-        XCTAssertEqual(system.tiffinsRemaining, 5)
+        XCTAssertEqual(system.tiffinsRemaining, 4)
         XCTAssertEqual(system.tilt, 0, accuracy: 0.0001)
         XCTAssertEqual(system.normalizedWobble, 0, accuracy: 0.0001)
+        XCTAssertEqual(system.signedNormalizedTilt, 0, accuracy: 0.0001)
         XCTAssertFalse(system.isWipedOut)
     }
 
@@ -43,9 +44,20 @@ final class TiffinBalanceSystemTests: XCTestCase {
                 break
             }
         }
-        XCTAssertEqual(system.tiffinsRemaining, 4)
+        XCTAssertEqual(system.tiffinsRemaining, 3)
         XCTAssertEqual(system.tilt, 0, accuracy: 0.0001)
         XCTAssertEqual(system.angularVelocity, 0, accuracy: 0.0001)
+    }
+
+    func testSignedTiltTracksLeanDirection() {
+        var system = TiffinBalanceSystem()
+        system.applyLaneChange(direction: 1)
+        system.update(deltaTime: 1.0 / 60.0)
+        XCTAssertGreaterThan(system.signedNormalizedTilt, 0)
+        system.reset()
+        system.applyLaneChange(direction: -1)
+        system.update(deltaTime: 1.0 / 60.0)
+        XCTAssertLessThan(system.signedNormalizedTilt, 0)
     }
 
     func testStabilizerRaisesDropThreshold() {
@@ -66,7 +78,7 @@ final class TiffinBalanceSystemTests: XCTestCase {
         system.applyPothole()
         system.tumbleForTestDrop()
         system.reset()
-        XCTAssertEqual(system.tiffinsRemaining, 5)
+        XCTAssertEqual(system.tiffinsRemaining, 4)
         XCTAssertEqual(system.tilt, 0, accuracy: 0.0001)
         XCTAssertFalse(system.stabilizerActive)
     }

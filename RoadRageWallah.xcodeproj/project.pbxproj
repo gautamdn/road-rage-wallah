@@ -19,6 +19,9 @@
 		540558F04EABB7BE014F3F76 /* TiffinBalanceSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */; };
 		B849903E56D9C9CA00EBA427 /* MumbaiStreetBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */; };
 		BA3924F81BD69F68B1D2DD99 /* MumbaiObstacleNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */; };
+		C1A91E70B4D24F90A8C3D1E2 /* MumbaiSignage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B02F81C5E350A1B9D4E2F3 /* MumbaiSignage.swift */; };
+		E3C13092D6F461B2C0E5F304 /* ArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D241A3E70572C3D1F60415 /* ArcadeTheme.swift */; };
+		A5E352B4F81683D4E2071526 /* ArcadeIllustrations.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F463C5092794E5F3182637 /* ArcadeIllustrations.swift */; };
 		D81D21E1A36340CE562A93C8 /* UpcomingModes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDD0144F9F15068769799C3 /* UpcomingModes.swift */; };
 		01849059A5B9BCBCD51C93FA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BCF4830F34734009D3970D6 /* ContentView.swift */; };
 		47BA825B443C26ACAFA2ECE6 /* ModeSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A614168C0905503647EF2A07 /* ModeSelectView.swift */; };
@@ -66,6 +69,9 @@
 		E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiffinBalanceSystem.swift; sourceTree = "<group>"; };
 		FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiStreetBuilder.swift; sourceTree = "<group>"; };
 		22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiObstacleNode.swift; sourceTree = "<group>"; };
+		D2B02F81C5E350A1B9D4E2F3 /* MumbaiSignage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiSignage.swift; sourceTree = "<group>"; };
+		F4D241A3E70572C3D1F60415 /* ArcadeTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeTheme.swift; sourceTree = "<group>"; };
+		B6F463C5092794E5F3182637 /* ArcadeIllustrations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeIllustrations.swift; sourceTree = "<group>"; };
 		0EDD0144F9F15068769799C3 /* UpcomingModes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingModes.swift; sourceTree = "<group>"; };
 		7BCF4830F34734009D3970D6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A614168C0905503647EF2A07 /* ModeSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSelectView.swift; sourceTree = "<group>"; };
@@ -179,6 +185,7 @@
 				E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */,
 				FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */,
 				22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */,
+				D2B02F81C5E350A1B9D4E2F3 /* MumbaiSignage.swift */,
 			);
 			path = DabbawalaDash;
 			sourceTree = "<group>";
@@ -187,6 +194,8 @@
 			isa = PBXGroup;
 			children = (
 				7BCF4830F34734009D3970D6 /* ContentView.swift */,
+				F4D241A3E70572C3D1F60415 /* ArcadeTheme.swift */,
+				B6F463C5092794E5F3182637 /* ArcadeIllustrations.swift */,
 				A614168C0905503647EF2A07 /* ModeSelectView.swift */,
 				9B036D751484F93738DEBA9B /* SceneKitGameView.swift */,
 				555AA768BBB14AE48DE67C12 /* HUDView.swift */,
@@ -319,8 +328,11 @@
 				540558F04EABB7BE014F3F76 /* TiffinBalanceSystem.swift in Sources */,
 				B849903E56D9C9CA00EBA427 /* MumbaiStreetBuilder.swift in Sources */,
 				BA3924F81BD69F68B1D2DD99 /* MumbaiObstacleNode.swift in Sources */,
+				C1A91E70B4D24F90A8C3D1E2 /* MumbaiSignage.swift in Sources */,
 				D81D21E1A36340CE562A93C8 /* UpcomingModes.swift in Sources */,
 				01849059A5B9BCBCD51C93FA /* ContentView.swift in Sources */,
+				E3C13092D6F461B2C0E5F304 /* ArcadeTheme.swift in Sources */,
+				A5E352B4F81683D4E2071526 /* ArcadeIllustrations.swift in Sources */,
 				47BA825B443C26ACAFA2ECE6 /* ModeSelectView.swift in Sources */,
 				B5F4A886FABABF3803550B11 /* SceneKitGameView.swift in Sources */,
 				DD6E159BE59CB3B32BDE4DD7 /* HUDView.swift in Sources */,
