@@ -1,0 +1,510 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6B3D0B9001CF3AC7DE1FD15C /* RoadRageWallahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 999A339F61517BD90D353887 /* RoadRageWallahApp.swift */; };
+		3BEACF88DC1F028E41854BDE /* GameMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD2E4C5DD8A84DC51370B0A /* GameMode.swift */; };
+		BC2025704D70338E00AED0AA /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB23C0C53F421935CD97811 /* GameState.swift */; };
+		400CA97309B2BB4C232B6B2A /* RunnerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */; };
+		AA6DA72AA994C6E7A61F8FDA /* InputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DB5717EA29FB812BAC7217 /* InputController.swift */; };
+		F8353628245BB6583B414BC2 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B26B74F61901EBCE09EB59F /* HapticsManager.swift */; };
+		E4E54379D6F5A96A584FB823 /* LeaderboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03B2191CFA85A632C311670 /* LeaderboardService.swift */; };
+		22FE54A41D0E4901711C1D23 /* DabbawalaDashMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */; };
+		B9FF33C8140BDF8B7A8382A0 /* DabbawalaBikeNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D0A8F8C89CF8302F703EDB /* DabbawalaBikeNode.swift */; };
+		540558F04EABB7BE014F3F76 /* TiffinBalanceSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */; };
+		B849903E56D9C9CA00EBA427 /* MumbaiStreetBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */; };
+		BA3924F81BD69F68B1D2DD99 /* MumbaiObstacleNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */; };
+		D81D21E1A36340CE562A93C8 /* UpcomingModes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDD0144F9F15068769799C3 /* UpcomingModes.swift */; };
+		01849059A5B9BCBCD51C93FA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BCF4830F34734009D3970D6 /* ContentView.swift */; };
+		47BA825B443C26ACAFA2ECE6 /* ModeSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A614168C0905503647EF2A07 /* ModeSelectView.swift */; };
+		B5F4A886FABABF3803550B11 /* SceneKitGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B036D751484F93738DEBA9B /* SceneKitGameView.swift */; };
+		DD6E159BE59CB3B32BDE4DD7 /* HUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555AA768BBB14AE48DE67C12 /* HUDView.swift */; };
+		CFB50AD4AA1EFC2DB1052B79 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F83B7160FACFF3DE736233E /* GameOverView.swift */; };
+		2013B5376FA502F239CAB08D /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A0EC9F92CBE6C20AA5C47D /* LeaderboardView.swift */; };
+		033113BFB0A38DCB057F7F69 /* TiffinBalanceSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BCF05468D37B652CCB3B55 /* TiffinBalanceSystemTests.swift */; };
+		76DD58E768ABB3127F98A72F /* ScoringAndRankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8986CCDA0F17709ACCDBAE /* ScoringAndRankTests.swift */; };
+		D62D32FA6664219B3BEB6824 /* LaneClampingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC774EA3F57AF3909714F611 /* LaneClampingTests.swift */; };
+		45F0EF734104B63F9796118B /* LocalLeaderboardServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */; };
+		95F893ABF8DE2704294E63B9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */; };
+		B774A2A634DD97EE724C151D /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = 00FD7F53330E51A5C925F6C9 /* Preview Content */; };
+		29D7DFB844BF184051168E86 /* SceneKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C4BCB5AB4214CCCCDED1B7F /* SceneKit.framework */; };
+		642CB993057E7BBB89960EEE /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 89FE926ECA84E369C5371BDD /* GameKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EB9451BF9FFA5AE794718628 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1781F676DEDF5767F3243DB0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 147982BEBBBCF1EA792C8730;
+			remoteInfo = RoadRageWallah;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5141EFFF35ACD6C51F274E4D /* RoadRageWallah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoadRageWallah.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68D128FAC7073081D8355714 /* RoadRageWallahTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoadRageWallahTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D60181F3A0C2E9786757F731 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00FD7F53330E51A5C925F6C9 /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Preview Content"; sourceTree = "<group>"; };
+		3C4BCB5AB4214CCCCDED1B7F /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
+		89FE926ECA84E369C5371BDD /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
+		999A339F61517BD90D353887 /* RoadRageWallahApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadRageWallahApp.swift; sourceTree = "<group>"; };
+		ACD2E4C5DD8A84DC51370B0A /* GameMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
+		6DB23C0C53F421935CD97811 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerEngine.swift; sourceTree = "<group>"; };
+		D6DB5717EA29FB812BAC7217 /* InputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputController.swift; sourceTree = "<group>"; };
+		7B26B74F61901EBCE09EB59F /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
+		D03B2191CFA85A632C311670 /* LeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardService.swift; sourceTree = "<group>"; };
+		063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DabbawalaDashMode.swift; sourceTree = "<group>"; };
+		13D0A8F8C89CF8302F703EDB /* DabbawalaBikeNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DabbawalaBikeNode.swift; sourceTree = "<group>"; };
+		E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiffinBalanceSystem.swift; sourceTree = "<group>"; };
+		FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiStreetBuilder.swift; sourceTree = "<group>"; };
+		22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiObstacleNode.swift; sourceTree = "<group>"; };
+		0EDD0144F9F15068769799C3 /* UpcomingModes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingModes.swift; sourceTree = "<group>"; };
+		7BCF4830F34734009D3970D6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A614168C0905503647EF2A07 /* ModeSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSelectView.swift; sourceTree = "<group>"; };
+		9B036D751484F93738DEBA9B /* SceneKitGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneKitGameView.swift; sourceTree = "<group>"; };
+		555AA768BBB14AE48DE67C12 /* HUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDView.swift; sourceTree = "<group>"; };
+		2F83B7160FACFF3DE736233E /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		61A0EC9F92CBE6C20AA5C47D /* LeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardView.swift; sourceTree = "<group>"; };
+		38BCF05468D37B652CCB3B55 /* TiffinBalanceSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiffinBalanceSystemTests.swift; sourceTree = "<group>"; };
+		0D8986CCDA0F17709ACCDBAE /* ScoringAndRankTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringAndRankTests.swift; sourceTree = "<group>"; };
+		BC774EA3F57AF3909714F611 /* LaneClampingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaneClampingTests.swift; sourceTree = "<group>"; };
+		FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLeaderboardServiceTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5CED10CA8335FBF5C2F262D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29D7DFB844BF184051168E86 /* SceneKit.framework in Frameworks */,
+				642CB993057E7BBB89960EEE /* GameKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC51286CCF903911EFA27E6B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A85897F1A32FE9B91C081CD = {
+			isa = PBXGroup;
+			children = (
+				3DFE442710E429386E53D077 /* RoadRageWallah */,
+				6AC0C623754F98C0A6294050 /* RoadRageWallahTests */,
+				C0976A34645B1F1D1480C9D8 /* Frameworks */,
+				B88D7E26791946AEFDCC8BB7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B88D7E26791946AEFDCC8BB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5141EFFF35ACD6C51F274E4D /* RoadRageWallah.app */,
+				68D128FAC7073081D8355714 /* RoadRageWallahTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C0976A34645B1F1D1480C9D8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3C4BCB5AB4214CCCCDED1B7F /* SceneKit.framework */,
+				89FE926ECA84E369C5371BDD /* GameKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3DFE442710E429386E53D077 /* RoadRageWallah */ = {
+			isa = PBXGroup;
+			children = (
+				138DCC7DB6BD9748AE2CACBC /* App */,
+				E39D4261E54229BFA61CEA25 /* Core */,
+				ACCDDCFC812CE7B2F347DBD8 /* Modes */,
+				C376D4D9BF34E56D9B2FBC3F /* Views */,
+				051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */,
+				00FD7F53330E51A5C925F6C9 /* Preview Content */,
+				D60181F3A0C2E9786757F731 /* Info.plist */,
+			);
+			path = RoadRageWallah;
+			sourceTree = "<group>";
+		};
+		138DCC7DB6BD9748AE2CACBC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				999A339F61517BD90D353887 /* RoadRageWallahApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E39D4261E54229BFA61CEA25 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				ACD2E4C5DD8A84DC51370B0A /* GameMode.swift */,
+				6DB23C0C53F421935CD97811 /* GameState.swift */,
+				3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */,
+				D6DB5717EA29FB812BAC7217 /* InputController.swift */,
+				7B26B74F61901EBCE09EB59F /* HapticsManager.swift */,
+				D03B2191CFA85A632C311670 /* LeaderboardService.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		ACCDDCFC812CE7B2F347DBD8 /* Modes */ = {
+			isa = PBXGroup;
+			children = (
+				C6EA198E1161368A4A3AAD90 /* DabbawalaDash */,
+				0EDD0144F9F15068769799C3 /* UpcomingModes.swift */,
+			);
+			path = Modes;
+			sourceTree = "<group>";
+		};
+		C6EA198E1161368A4A3AAD90 /* DabbawalaDash */ = {
+			isa = PBXGroup;
+			children = (
+				063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */,
+				13D0A8F8C89CF8302F703EDB /* DabbawalaBikeNode.swift */,
+				E176E3080E5ACCA7833DB559 /* TiffinBalanceSystem.swift */,
+				FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */,
+				22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */,
+			);
+			path = DabbawalaDash;
+			sourceTree = "<group>";
+		};
+		C376D4D9BF34E56D9B2FBC3F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7BCF4830F34734009D3970D6 /* ContentView.swift */,
+				A614168C0905503647EF2A07 /* ModeSelectView.swift */,
+				9B036D751484F93738DEBA9B /* SceneKitGameView.swift */,
+				555AA768BBB14AE48DE67C12 /* HUDView.swift */,
+				2F83B7160FACFF3DE736233E /* GameOverView.swift */,
+				61A0EC9F92CBE6C20AA5C47D /* LeaderboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6AC0C623754F98C0A6294050 /* RoadRageWallahTests */ = {
+			isa = PBXGroup;
+			children = (
+				38BCF05468D37B652CCB3B55 /* TiffinBalanceSystemTests.swift */,
+				0D8986CCDA0F17709ACCDBAE /* ScoringAndRankTests.swift */,
+				BC774EA3F57AF3909714F611 /* LaneClampingTests.swift */,
+				FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */,
+			);
+			path = RoadRageWallahTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		147982BEBBBCF1EA792C8730 /* RoadRageWallah */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 102CDF76782127CA3362232A /* Build configuration list for PBXNativeTarget "RoadRageWallah" */;
+			buildPhases = (
+				C8E861EA493B65F76FEADB32 /* Sources */,
+				5CED10CA8335FBF5C2F262D5 /* Frameworks */,
+				71D5C8DD194F113FA882DF73 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RoadRageWallah;
+			productName = RoadRageWallah;
+			productReference = 5141EFFF35ACD6C51F274E4D /* RoadRageWallah.app */;
+			productType = "com.apple.product-type.application";
+		};
+		208C54D1C19CFF7994A925A1 /* RoadRageWallahTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 357D37B4F15BC7544A4EB099 /* Build configuration list for PBXNativeTarget "RoadRageWallahTests" */;
+			buildPhases = (
+				AD3D863858E44A74350712C1 /* Sources */,
+				EC51286CCF903911EFA27E6B /* Frameworks */,
+				39E1A3B9DCD3E764600829BB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				948D90978E3E9713CED5C5B0 /* PBXTargetDependency */,
+			);
+			name = RoadRageWallahTests;
+			productName = RoadRageWallahTests;
+			productReference = 68D128FAC7073081D8355714 /* RoadRageWallahTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1781F676DEDF5767F3243DB0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					147982BEBBBCF1EA792C8730 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					208C54D1C19CFF7994A925A1 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 147982BEBBBCF1EA792C8730;
+					};
+				};
+			};
+			buildConfigurationList = AE337F34E2A625BD4692BD7E /* Build configuration list for PBXProject "RoadRageWallah" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0A85897F1A32FE9B91C081CD;
+			productRefGroup = B88D7E26791946AEFDCC8BB7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				147982BEBBBCF1EA792C8730 /* RoadRageWallah */,
+				208C54D1C19CFF7994A925A1 /* RoadRageWallahTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		71D5C8DD194F113FA882DF73 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95F893ABF8DE2704294E63B9 /* Assets.xcassets in Resources */,
+				B774A2A634DD97EE724C151D /* Preview Content in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39E1A3B9DCD3E764600829BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C8E861EA493B65F76FEADB32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B3D0B9001CF3AC7DE1FD15C /* RoadRageWallahApp.swift in Sources */,
+				3BEACF88DC1F028E41854BDE /* GameMode.swift in Sources */,
+				BC2025704D70338E00AED0AA /* GameState.swift in Sources */,
+				400CA97309B2BB4C232B6B2A /* RunnerEngine.swift in Sources */,
+				AA6DA72AA994C6E7A61F8FDA /* InputController.swift in Sources */,
+				F8353628245BB6583B414BC2 /* HapticsManager.swift in Sources */,
+				E4E54379D6F5A96A584FB823 /* LeaderboardService.swift in Sources */,
+				22FE54A41D0E4901711C1D23 /* DabbawalaDashMode.swift in Sources */,
+				B9FF33C8140BDF8B7A8382A0 /* DabbawalaBikeNode.swift in Sources */,
+				540558F04EABB7BE014F3F76 /* TiffinBalanceSystem.swift in Sources */,
+				B849903E56D9C9CA00EBA427 /* MumbaiStreetBuilder.swift in Sources */,
+				BA3924F81BD69F68B1D2DD99 /* MumbaiObstacleNode.swift in Sources */,
+				D81D21E1A36340CE562A93C8 /* UpcomingModes.swift in Sources */,
+				01849059A5B9BCBCD51C93FA /* ContentView.swift in Sources */,
+				47BA825B443C26ACAFA2ECE6 /* ModeSelectView.swift in Sources */,
+				B5F4A886FABABF3803550B11 /* SceneKitGameView.swift in Sources */,
+				DD6E159BE59CB3B32BDE4DD7 /* HUDView.swift in Sources */,
+				CFB50AD4AA1EFC2DB1052B79 /* GameOverView.swift in Sources */,
+				2013B5376FA502F239CAB08D /* LeaderboardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD3D863858E44A74350712C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				033113BFB0A38DCB057F7F69 /* TiffinBalanceSystemTests.swift in Sources */,
+				76DD58E768ABB3127F98A72F /* ScoringAndRankTests.swift in Sources */,
+				D62D32FA6664219B3BEB6824 /* LaneClampingTests.swift in Sources */,
+				45F0EF734104B63F9796118B /* LocalLeaderboardServiceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		948D90978E3E9713CED5C5B0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 147982BEBBBCF1EA792C8730 /* RoadRageWallah */;
+			targetProxy = EB9451BF9FFA5AE794718628 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		FC618E5B81355E96BACAABEC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		E4E08E1214B2B987603C6DFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		6FD51FE8A48050B44AFCCF21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"RoadRageWallah/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RoadRageWallah/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gautamdn.RoadRageWallah;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B2F784F5305FC92A81050698 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"RoadRageWallah/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RoadRageWallah/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gautamdn.RoadRageWallah;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4F1805E2FEC17D315B8F5CF3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gautamdn.RoadRageWallahTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoadRageWallah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RoadRageWallah";
+			};
+			name = Debug;
+		};
+		68D252F1D9E55DEBB9712E88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gautamdn.RoadRageWallahTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoadRageWallah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RoadRageWallah";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AE337F34E2A625BD4692BD7E /* Build configuration list for PBXProject "RoadRageWallah" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC618E5B81355E96BACAABEC /* Debug */,
+				E4E08E1214B2B987603C6DFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		102CDF76782127CA3362232A /* Build configuration list for PBXNativeTarget "RoadRageWallah" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FD51FE8A48050B44AFCCF21 /* Debug */,
+				B2F784F5305FC92A81050698 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		357D37B4F15BC7544A4EB099 /* Build configuration list for PBXNativeTarget "RoadRageWallahTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F1805E2FEC17D315B8F5CF3 /* Debug */,
+				68D252F1D9E55DEBB9712E88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1781F676DEDF5767F3243DB0 /* Project object */;
+}
