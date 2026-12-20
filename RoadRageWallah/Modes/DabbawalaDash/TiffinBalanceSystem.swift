@@ -1,7 +1,7 @@
 import Foundation
 
 struct TiffinBalanceConfig: Equatable {
-    var startingTiffins: Int = 5
+    var startingTiffins: Int = 4
     var maxTilt: Float = 0.52
     var spring: Float = 7.4
     var damping: Float = 3.0
@@ -38,6 +38,12 @@ struct TiffinBalanceSystem: Equatable {
     var normalizedWobble: Float {
         let maxTilt = max(effectiveMaxTilt, 0.0001)
         return min(1, abs(tilt) / maxTilt)
+    }
+
+    /// -1 = full left lean, 0 = stacked, +1 = full right lean.
+    var signedNormalizedTilt: Float {
+        let maxTilt = max(effectiveMaxTilt, 0.0001)
+        return max(-1, min(1, tilt / maxTilt))
     }
 
     var isWipedOut: Bool {
