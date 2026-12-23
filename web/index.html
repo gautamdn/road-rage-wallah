@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#191645" />
+    <meta name="description" content="Road Rage Wallah — Dabbawala Dash. Balance the tiffin stack down a Mumbai street." />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Road Rage Wallah</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Dabbawala Dash gameplay"></canvas>
+
+      <section id="screen-home" class="screen home-screen">
+        <div class="home-skyline" aria-hidden="true"></div>
+        <div class="home-content">
+          <header class="title-stack">
+            <div class="depth-title">ROAD</div>
+            <div class="depth-title rage">RAGE</div>
+            <div class="wallah-row">
+              <span class="burst"></span>
+              <span class="wallah">WALLAH</span>
+              <span class="burst flip"></span>
+            </div>
+            <p class="tagline">—  •  Indian Street Arcade  •  —</p>
+          </header>
+
+          <div class="mode-list">
+            <button class="mode-card playable" id="play-dabbawala" type="button">
+              <div class="bike-illustration" aria-hidden="true">
+                <span class="wheel left"></span>
+                <span class="wheel right"></span>
+                <span class="tiffins"></span>
+              </div>
+              <div>
+                <h2>Dabbawala Dash</h2>
+                <p>Mumbai • Balance the tiffin stack</p>
+                <span class="play-pill">▶ PLAY</span>
+              </div>
+            </button>
+
+            <article class="mode-card soon">
+              <div>
+                <h2>Airport Sprint</h2>
+                <p>Bengaluru • Beat Silk Board to the gate</p>
+              </div>
+              <span class="soon-pill">COMING SOON</span>
+            </article>
+
+            <article class="mode-card soon">
+              <div>
+                <h2>10-Min Gully Rush</h2>
+                <p>Narrow-lane scooter delivery chaos</p>
+              </div>
+              <span class="soon-pill">COMING SOON</span>
+            </article>
+          </div>
+
+          <button class="leaderboard-pill" id="open-leaderboard" type="button">🏆 Leaderboard</button>
+        </div>
+      </section>
+
+      <section id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-top">
+          <div class="hud-capsule score-capsule">
+            <div><span class="gold">★</span> <strong id="hud-score">0</strong></div>
+            <div><span class="pin">●</span> <span id="hud-distance">0m</span></div>
+          </div>
+          <div class="balance-cluster">
+            <div class="balance-label">DABBA BALANCE</div>
+            <div class="balance-gauge">
+              <div class="balance-track">
+                <span class="seg danger"></span>
+                <span class="seg caution"></span>
+                <span class="seg safe"></span>
+                <span class="seg caution"></span>
+                <span class="seg danger"></span>
+              </div>
+              <div class="balance-pointer" id="hud-balance"></div>
+            </div>
+            <div class="dabba-count" id="hud-dabbas">4 dabbas</div>
+          </div>
+          <div class="hud-right">
+            <div class="hud-capsule combo" id="hud-combo">x1</div>
+            <button class="hud-capsule pause-btn" id="pause-btn" type="button">||</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="power-stack" id="hud-powers"></div>
+          <button class="chai-boost" id="boost-btn" type="button" disabled>
+            <span class="chai-ring">
+              <span class="chai-glass"><span class="chai-fill" id="chai-fill"></span></span>
+            </span>
+            <span class="chai-label">CHAI BOOST</span>
+          </button>
+        </div>
+        <p class="control-hint" id="control-hint">Swipe or drag to steer · swipe up to jump · swipe down to steady · tap for chai boost</p>
+      </section>
+
+      <section id="screen-pause" class="overlay hidden">
+        <div class="panel">
+          <p class="eyebrow">LUNCH BREAK</p>
+          <h2>Dabbas Holding</h2>
+          <p>The tiffin stack is steady. Ride when you are ready.</p>
+          <button class="arcade-btn marigold" id="resume-btn" type="button">Keep Riding</button>
+          <button class="arcade-btn plum" id="pause-home-btn" type="button">Back to Modes</button>
+        </div>
+      </section>
+
+      <section id="screen-over" class="screen over-screen hidden">
+        <p class="eyebrow light">RUN OVER</p>
+        <div class="rank-badge" id="over-rank">DADAR ROOKIE</div>
+        <p class="crash-reason" id="over-reason"></p>
+        <div class="stat-card">
+          <div><span>Score</span><strong id="over-score">0</strong></div>
+          <div><span>Distance</span><strong id="over-distance">0 m</strong></div>
+          <div><span>Tiffins left</span><strong id="over-tiffins">0</strong></div>
+          <div><span>Best combo</span><strong id="over-combo">x1</strong></div>
+        </div>
+        <label class="field">
+          Rider name
+          <input id="player-name" maxlength="24" placeholder="Dabbawala" />
+        </label>
+        <label class="field">
+          X handle <span class="optional">optional, public display name</span>
+          <input id="x-handle" maxlength="16" placeholder="@wallah" autocomplete="off" />
+        </label>
+        <button class="arcade-btn green" id="submit-score" type="button">Submit Score</button>
+        <a class="arcade-btn x-share hidden" id="share-x" target="_blank" rel="noopener noreferrer">Share on X</a>
+        <button class="arcade-btn marigold" id="ride-again" type="button">Ride Again</button>
+        <div class="row-btns">
+          <button class="arcade-btn plum" id="over-leaderboard" type="button">Leaderboard</button>
+          <button class="arcade-btn navy" id="over-home" type="button">Modes</button>
+        </div>
+      </section>
+
+      <section id="screen-leaderboard" class="screen board-screen hidden">
+        <p class="eyebrow">MUMBAI BOARD</p>
+        <h1>Dabbawala Dash</h1>
+        <p class="board-source" id="board-source"></p>
+        <div class="board-list" id="board-list"></div>
+        <button class="arcade-btn plum" id="board-back" type="button">Back</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

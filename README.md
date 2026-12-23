@@ -73,6 +73,18 @@ RoadRageWallahTests/            Balance, scoring, lanes, leaderboard
 
 Leaderboard scores persist locally through `LocalLeaderboardService`. `GameCenterLeaderboardService` authenticates and submits when Game Center is available; Stage 1 does not require a Game Center entitlement to play.
 
+## Web version
+
+A browser build of Stage 1 lives in [`web/`](web/). It recreates Dabbawala Dash with Three.js so the Mumbai run can be played on a phone or desktop, then hosted on Netlify.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Swipe or drag on a phone, or use the keyboard on desktop. The shared leaderboard stores scores in Netlify Blobs and can attach a public X handle plus a share-to-X link. Setup notes are in [docs/web-netlify.md](docs/web-netlify.md). The iOS app, signing, and TestFlight workflow are unchanged.
+
 ## TestFlight
 
 GitHub Actions can archive, sign, and upload a Release build to App Store Connect. See [docs/testflight.md](docs/testflight.md) for the required secrets and Apple setup. Marketing version stays `1.0.0`; CI assigns a build number higher than `1`.
