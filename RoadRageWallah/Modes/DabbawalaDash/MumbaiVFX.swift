@@ -2,6 +2,28 @@ import SceneKit
 import UIKit
 
 enum MumbaiVFX {
+    static var particleSprite: UIImage { particleImage }
+
+    private static let particleImage: UIImage = {
+        let size = CGSize(width: 32, height: 32)
+        return UIGraphicsImageRenderer(size: size).image { context in
+            let colors = [UIColor.white.cgColor, UIColor.white.withAlphaComponent(0).cgColor]
+            let gradient = CGGradient(
+                colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                colors: colors as CFArray,
+                locations: [0, 1]
+            )!
+            context.cgContext.drawRadialGradient(
+                gradient,
+                startCenter: CGPoint(x: 16, y: 16),
+                startRadius: 0,
+                endCenter: CGPoint(x: 16, y: 16),
+                endRadius: 16,
+                options: []
+            )
+        }
+    }()
+
     static func pickupBurst(at position: SCNVector3, color: UIColor, in root: SCNNode) {
         burst(
             at: position,
@@ -25,7 +47,8 @@ enum MumbaiVFX {
             size: 0.09,
             velocity: 1.5,
             gravity: -0.6,
-            spreading: 80
+            spreading: 80,
+            additive: false
         )
     }
 
@@ -82,6 +105,7 @@ enum MumbaiVFX {
         particles.isLightingEnabled = false
         particles.orientationMode = .free
         particles.stretchFactor = 0.35
+        particles.particleImage = particleImage
         return particles
     }
 
@@ -94,7 +118,8 @@ enum MumbaiVFX {
         size: CGFloat,
         velocity: CGFloat,
         gravity: CGFloat,
-        spreading: CGFloat = 55
+        spreading: CGFloat = 55,
+        additive: Bool = true
     ) {
         let node = SCNNode()
         node.position = position
@@ -113,8 +138,9 @@ enum MumbaiVFX {
         particles.particleVelocity = velocity
         particles.particleVelocityVariation = velocity * 0.35
         particles.acceleration = SCNVector3(0, gravity, 0)
-        particles.blendMode = .additive
+        particles.blendMode = additive ? .additive : .alpha
         particles.isLightingEnabled = false
+        particles.particleImage = particleImage
         node.addParticleSystem(particles)
 
         node.runAction(

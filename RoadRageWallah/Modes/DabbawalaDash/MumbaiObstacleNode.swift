@@ -108,6 +108,7 @@ final class MumbaiObstacleNode: SCNNode {
         particles.acceleration = SCNVector3(0, -3.2, 0)
         particles.blendMode = .additive
         particles.emitterShape = SCNSphere(radius: 0.35)
+        particles.particleImage = MumbaiVFX.particleSprite
         addParticleSystem(particles)
     }
 
