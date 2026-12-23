@@ -72,6 +72,10 @@ RoadRageWallahTests/            Balance, scoring, lanes, leaderboard
 
 Leaderboard scores persist locally through `LocalLeaderboardService`. `GameCenterLeaderboardService` authenticates and submits when Game Center is available; Stage 1 does not require a Game Center entitlement to play.
 
+## TestFlight
+
+GitHub Actions can archive, sign, and upload a Release build to App Store Connect. See [docs/testflight.md](docs/testflight.md) for the required secrets and Apple setup. Marketing version stays `1.0.0`; CI assigns a build number higher than `1`.
+
 ## Tests
 
 In Xcode, choose Product → Test, or:
