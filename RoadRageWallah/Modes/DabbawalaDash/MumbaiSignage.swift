@@ -102,31 +102,31 @@ enum MumbaiSignage {
             UIColor(hex: 0x3A3D45).setFill()
             context.fill(CGRect(origin: .zero, size: size))
             var rng = SystemRandomNumberGenerator()
-            for _ in 0..<420 {
-                let shade = CGFloat.random(in: 0.16...0.34, using: &rng)
-                UIColor(white: shade, alpha: CGFloat.random(in: 0.18...0.42, using: &rng)).setFill()
-                let w = CGFloat.random(in: 1.2...4.5, using: &rng)
-                let h = CGFloat.random(in: 1.0...3.2, using: &rng)
+            for _ in 0..<280 {
+                let shade = CGFloat.random(in: 0.18...0.30, using: &rng)
+                UIColor(white: shade, alpha: CGFloat.random(in: 0.10...0.22, using: &rng)).setFill()
+                let w = CGFloat.random(in: 1.0...2.6, using: &rng)
+                let h = CGFloat.random(in: 0.8...2.0, using: &rng)
                 let x = CGFloat.random(in: 0...size.width, using: &rng)
                 let y = CGFloat.random(in: 0...size.height, using: &rng)
                 context.fill(CGRect(x: x, y: y, width: w, height: h))
             }
-            UIColor(white: 0.12, alpha: 0.28).setStroke()
-            for i in 0..<7 {
+            UIColor(white: 0.14, alpha: 0.16).setStroke()
+            for i in 0..<5 {
                 let path = UIBezierPath()
-                let y = CGFloat(18 + i * 34)
+                let y = CGFloat(22 + i * 46)
                 path.move(to: CGPoint(x: 0, y: y))
                 path.addCurve(
-                    to: CGPoint(x: size.width, y: y + 8),
-                    controlPoint1: CGPoint(x: 70, y: y - 10),
-                    controlPoint2: CGPoint(x: 180, y: y + 14)
+                    to: CGPoint(x: size.width, y: y + 6),
+                    controlPoint1: CGPoint(x: 70, y: y - 8),
+                    controlPoint2: CGPoint(x: 180, y: y + 10)
                 )
-                path.lineWidth = 1.2
+                path.lineWidth = 1.0
                 path.stroke()
             }
-            UIColor(hex: 0x2A2C32, alpha: 0.55).setFill()
-            context.fill(CGRect(x: 40, y: 90, width: 70, height: 36))
-            context.fill(CGRect(x: 150, y: 170, width: 54, height: 28))
+            UIColor(hex: 0x32353C, alpha: 0.28).setFill()
+            context.fill(CGRect(x: 48, y: 96, width: 42, height: 18))
+            context.fill(CGRect(x: 158, y: 176, width: 34, height: 14))
         }
         cache["asphalt"] = image
         return image

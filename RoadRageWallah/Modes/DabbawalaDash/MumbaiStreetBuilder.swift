@@ -360,7 +360,7 @@ final class MumbaiStreetBuilder {
         material.diffuse.contents = image
         material.diffuse.wrapS = .repeat
         material.diffuse.wrapT = .repeat
-        material.diffuse.contentsTransform = SCNMatrix4MakeScale(2, 4, 1)
+        material.diffuse.contentsTransform = SCNMatrix4MakeScale(1.4, 3.2, 1)
         material.locksAmbientWithDiffuse = true
         material.lightingModel = .blinn
         if image.size == .zero {

@@ -50,7 +50,7 @@ final class DabbawalaBikeNode: SCNNode {
         airborne: Bool,
         landingSquash: Float
     ) {
-        let targetLean = max(-0.28, min(0.28, -lateralVelocity * 0.055))
+        let targetLean = max(-0.34, min(0.34, -lateralVelocity * 0.07))
         lean += (targetLean - lean) * min(1, dt * 10)
         leanNode.eulerAngles.z = lean
 
