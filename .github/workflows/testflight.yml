@@ -1,0 +1,352 @@
+name: TestFlight
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: testflight-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SCHEME: RoadRageWallah
+  PROJECT: RoadRageWallah.xcodeproj
+  BUNDLE_ID: com.gautamdn.RoadRageWallah
+  MARKETING_VERSION: "1.0.0"
+
+jobs:
+  upload:
+    name: Archive, sign, and upload
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Require signing secrets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          missing=()
+          for name in \
+            APPLE_TEAM_ID \
+            APP_STORE_CONNECT_ISSUER_ID \
+            APP_STORE_CONNECT_KEY_ID \
+            APP_STORE_CONNECT_PRIVATE_KEY \
+            BUILD_CERTIFICATE_BASE64 \
+            P12_PASSWORD \
+            BUILD_PROVISION_PROFILE_BASE64
+          do
+            if [ -z "${!name}" ]; then
+              missing+=("$name")
+            fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing GitHub Actions secret(s): ${missing[*]}"
+            echo "Add the missing secret(s) under Settings → Secrets and variables → Actions, then re-run this workflow."
+            echo "See docs/testflight.md for how to create each value. KEYCHAIN_PASSWORD is optional; this workflow generates a throwaway keychain password when that secret is unset."
+            exit 1
+          fi
+          echo "All required signing secrets are present."
+
+      - name: Select Xcode 26 or later
+        run: |
+          set -euo pipefail
+          selected=""
+          selected_version=""
+          # Prefer the newest installed Xcode whose major version is 26+.
+          # App Store Connect currently requires the iOS 26 SDK (Xcode 26+).
+          for app in /Applications/Xcode_*.app; do
+            [ -d "$app" ] || continue
+            version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null || true)"
+            [ -n "$version" ] || continue
+            major="${version%%.*}"
+            if [ "$major" -lt 26 ]; then
+              continue
+            fi
+            if [ -z "$selected_version" ] || [ "$(printf '%s\n%s\n' "$selected_version" "$version" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n1)" = "$version" ]; then
+              selected="$app"
+              selected_version="$version"
+            fi
+          done
+          if [ -z "$selected" ]; then
+            echo "::error::No Xcode 26 or later is installed on this runner. App Store Connect rejects iOS uploads built with an older SDK."
+            ls -1d /Applications/Xcode*.app || true
+            exit 1
+          fi
+          sudo xcode-select -s "$selected/Contents/Developer"
+          echo "Using $selected"
+          xcodebuild -version
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "iOS SDK $sdk"
+          sdk_major="${sdk%%.*}"
+          if [ "$sdk_major" -lt 26 ]; then
+            echo "::error::Selected Xcode provides iOS SDK $sdk. App Store Connect requires the iOS 26 SDK or later."
+            exit 1
+          fi
+
+      - name: Set build number
+        run: |
+          set -euo pipefail
+          # First GitHub run number is 1, and CURRENT_PROJECT_VERSION in the
+          # project is already 2. Offset by 1 so every CI upload is > 1 and
+          # increases on every new workflow run.
+          build_number=$((GITHUB_RUN_NUMBER + 1))
+          if [ "$build_number" -le 1 ]; then
+            echo "::error::Computed build number $build_number is not higher than 1."
+            exit 1
+          fi
+          echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
+          echo "Marketing version ${MARKETING_VERSION}, build number ${build_number}"
+
+      - name: Install signing certificate and App Store profile
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          decode_base64() {
+            local input="$1"
+            local output="$2"
+            if ! printf '%s' "$input" | tr -d '\n\r ' | base64 --decode > "$output" 2>/dev/null; then
+              if ! printf '%s' "$input" | tr -d '\n\r ' | base64 -D > "$output" 2>/dev/null; then
+                echo "::error::Could not decode a signing secret as base64. Re-encode the .p12 or .mobileprovision with: base64 -i <file> | tr -d '\\n'"
+                exit 1
+              fi
+            fi
+            if [ ! -s "$output" ]; then
+              echo "::error::Decoded signing file is empty. Check that the matching GitHub secret contains the full base64 payload."
+              exit 1
+            fi
+          }
+
+          cert_path="$RUNNER_TEMP/distribution.p12"
+          profile_path="$RUNNER_TEMP/appstore.mobileprovision"
+          decode_base64 "$BUILD_CERTIFICATE_BASE64" "$cert_path"
+          decode_base64 "$BUILD_PROVISION_PROFILE_BASE64" "$profile_path"
+
+          keychain_password="${KEYCHAIN_PASSWORD:-}"
+          if [ -z "$keychain_password" ]; then
+            keychain_password="$(openssl rand -base64 32)"
+          fi
+          echo "::add-mask::$keychain_password"
+          keychain_path="$RUNNER_TEMP/app-signing.keychain-db"
+          echo "KEYCHAIN_PATH=$keychain_path" >> "$GITHUB_ENV"
+          echo "KEYCHAIN_PASSWORD=$keychain_password" >> "$GITHUB_ENV"
+
+          security create-keychain -p "$keychain_password" "$keychain_path"
+          security set-keychain-settings -lut 21600 "$keychain_path"
+          security unlock-keychain -p "$keychain_password" "$keychain_path"
+          security list-keychains -d user -s "$keychain_path" login.keychain-db
+          security default-keychain -s "$keychain_path"
+
+          if ! security import "$cert_path" -k "$keychain_path" -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security -T /usr/bin/productbuild; then
+            echo "::error::Failed to import BUILD_CERTIFICATE_BASE64. Confirm the secret is a base64 Apple Distribution .p12 and that P12_PASSWORD matches the export password."
+            exit 1
+          fi
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain_path"
+          rm -f "$cert_path"
+
+          identity="$(security find-identity -v -p codesigning "$keychain_path" | awk -F'"' '/Apple Distribution|iPhone Distribution/ { print $2; exit }')"
+          if [ -z "$identity" ]; then
+            echo "::error::The imported certificate is not an Apple Distribution identity. Export the Apple Distribution certificate and its private key as a .p12."
+            security find-identity -v -p codesigning "$keychain_path" || true
+            exit 1
+          fi
+          echo "CODE_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "Using signing identity: $identity"
+
+          profile_plist="$RUNNER_TEMP/profile.plist"
+          if ! security cms -D -i "$profile_path" > "$profile_plist"; then
+            echo "::error::BUILD_PROVISION_PROFILE_BASE64 is not a valid provisioning profile."
+            exit 1
+          fi
+
+          profile_name="$(/usr/libexec/PlistBuddy -c 'Print :Name' "$profile_plist")"
+          profile_uuid="$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$profile_plist")"
+          profile_team="$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$profile_plist")"
+          profile_app_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$profile_plist")"
+          profile_get_task_allow="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:get-task-allow' "$profile_plist" 2>/dev/null || echo false)"
+          profile_expiration="$(/usr/libexec/PlistBuddy -c 'Print :ExpirationDate' "$profile_plist")"
+
+          if [ "$profile_team" != "$APPLE_TEAM_ID" ]; then
+            echo "::error::Provisioning profile team ID ($profile_team) does not match APPLE_TEAM_ID."
+            exit 1
+          fi
+          case "$profile_app_id" in
+            *."$BUNDLE_ID") ;;
+            *)
+              echo "::error::Provisioning profile application identifier ($profile_app_id) does not match bundle id $BUNDLE_ID."
+              exit 1
+              ;;
+          esac
+          if [ "$profile_get_task_allow" = "true" ]; then
+            echo "::error::The provisioning profile is a development profile (get-task-allow is true). Use an App Store distribution profile."
+            exit 1
+          fi
+          if /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$profile_plist" >/dev/null 2>&1; then
+            echo "::error::The provisioning profile lists devices, so it is not an App Store profile."
+            exit 1
+          fi
+
+          now_epoch="$(date +%s)"
+          exp_epoch=""
+          for fmt in '%Y-%m-%dT%H:%M:%SZ' '%Y-%m-%d %H:%M:%S %z' '%a %b %d %T %Z %Y'; do
+            exp_epoch="$(date -j -f "$fmt" "$profile_expiration" +%s 2>/dev/null || true)"
+            if [ -n "$exp_epoch" ]; then
+              break
+            fi
+          done
+          if [ -n "$exp_epoch" ] && [ "$exp_epoch" -le "$now_epoch" ]; then
+            echo "::error::The App Store provisioning profile expired on $profile_expiration."
+            exit 1
+          fi
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp "$profile_path" "$HOME/Library/MobileDevice/Provisioning Profiles/${profile_uuid}.mobileprovision"
+          cp "$profile_path" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/${profile_uuid}.mobileprovision"
+          rm -f "$profile_path"
+
+          echo "PROFILE_NAME=$profile_name" >> "$GITHUB_ENV"
+          echo "PROFILE_UUID=$profile_uuid" >> "$GITHUB_ENV"
+          echo "Installed App Store profile '$profile_name' ($profile_uuid)"
+
+      - name: Archive Release build
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/RoadRageWallah.xcarchive"
+          echo "ARCHIVE_PATH=$archive_path" >> "$GITHUB_ENV"
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$archive_path" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="$CODE_SIGN_IDENTITY" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            MARKETING_VERSION="$MARKETING_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+      - name: Export App Store IPA
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          export_dir="$RUNNER_TEMP/export"
+          export_plist="$RUNNER_TEMP/ExportOptions.plist"
+          mkdir -p "$export_dir"
+          python3 - "$export_plist" <<'PY'
+          import os, plistlib, sys
+          path = sys.argv[1]
+          payload = {
+              "method": "app-store-connect",
+              "destination": "export",
+              "signingStyle": "manual",
+              "teamID": os.environ["APPLE_TEAM_ID"],
+              "signingCertificate": os.environ["CODE_SIGN_IDENTITY"],
+              "provisioningProfiles": {
+                  os.environ["BUNDLE_ID"]: os.environ["PROFILE_NAME"],
+              },
+              "uploadSymbols": True,
+              "manageAppVersionAndBuildNumber": False,
+          }
+          with open(path, "wb") as handle:
+              plistlib.dump(payload, handle)
+          PY
+          xcodebuild -exportArchive \
+            -archivePath "$ARCHIVE_PATH" \
+            -exportPath "$export_dir" \
+            -exportOptionsPlist "$export_plist"
+          ipa_path="$(find "$export_dir" -name '*.ipa' -print -quit)"
+          if [ -z "$ipa_path" ]; then
+            echo "::error::Export succeeded but no IPA was produced in $export_dir."
+            ls -la "$export_dir" || true
+            exit 1
+          fi
+          echo "IPA_PATH=$ipa_path" >> "$GITHUB_ENV"
+          echo "Exported $ipa_path"
+
+      - name: Upload to App Store Connect
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          key_dir="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$key_dir"
+          key_path="$key_dir/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$key_path"
+          chmod 600 "$key_path"
+
+          help_text="$(xcrun altool --help 2>&1 || true)"
+          api_key_flag="--apiKey"
+          api_issuer_flag="--apiIssuer"
+          if printf '%s' "$help_text" | grep -q -- '--api-key'; then
+            api_key_flag="--api-key"
+            api_issuer_flag="--api-issuer"
+          fi
+
+          upload_ok=0
+          if printf '%s' "$help_text" | grep -q -- '--upload-package'; then
+            if xcrun altool --upload-package "$IPA_PATH" \
+              --type ios \
+              "$api_key_flag" "$APP_STORE_CONNECT_KEY_ID" \
+              "$api_issuer_flag" "$APP_STORE_CONNECT_ISSUER_ID" \
+              --output-format xml; then
+              upload_ok=1
+            fi
+          fi
+          if [ "$upload_ok" -ne 1 ]; then
+            echo "Falling back to altool --upload-app"
+            xcrun altool --upload-app \
+              --type ios \
+              --file "$IPA_PATH" \
+              "$api_key_flag" "$APP_STORE_CONNECT_KEY_ID" \
+              "$api_issuer_flag" "$APP_STORE_CONNECT_ISSUER_ID" \
+              --output-format xml
+          fi
+          echo "Upload submitted. App Store Connect still has to process the build before it appears in TestFlight."
+
+      - name: Save IPA artifact
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: RoadRageWallah-${{ env.MARKETING_VERSION }}-${{ env.BUILD_NUMBER }}
+          path: ${{ env.IPA_PATH }}
+          if-no-files-found: error
+
+      - name: Clean up signing material
+        if: always()
+        run: |
+          set +e
+          if [ -n "${KEYCHAIN_PATH:-}" ] && [ -f "$KEYCHAIN_PATH" ]; then
+            security delete-keychain "$KEYCHAIN_PATH"
+          fi
+          rm -rf "$HOME/.appstoreconnect/private_keys"
+          rm -f "$RUNNER_TEMP/distribution.p12" "$RUNNER_TEMP/appstore.mobileprovision" "$RUNNER_TEMP/profile.plist"
+          if [ -n "${PROFILE_UUID:-}" ]; then
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+            rm -f "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
+          fi

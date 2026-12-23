@@ -35,6 +35,7 @@
 		45F0EF734104B63F9796118B /* LocalLeaderboardServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */; };
 		95F893ABF8DE2704294E63B9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */; };
 		B774A2A634DD97EE724C151D /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = 00FD7F53330E51A5C925F6C9 /* Preview Content */; };
+		C8E4A91B7D2F4056A1B3C5D7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D9F5B02C8E3A5167B2C4D6E8 /* PrivacyInfo.xcprivacy */; };
 		29D7DFB844BF184051168E86 /* SceneKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C4BCB5AB4214CCCCDED1B7F /* SceneKit.framework */; };
 		642CB993057E7BBB89960EEE /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 89FE926ECA84E369C5371BDD /* GameKit.framework */; };
 /* End PBXBuildFile section */
@@ -53,6 +54,7 @@
 		5141EFFF35ACD6C51F274E4D /* RoadRageWallah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoadRageWallah.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		68D128FAC7073081D8355714 /* RoadRageWallahTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoadRageWallahTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D60181F3A0C2E9786757F731 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D9F5B02C8E3A5167B2C4D6E8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		00FD7F53330E51A5C925F6C9 /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Preview Content"; sourceTree = "<group>"; };
 		3C4BCB5AB4214CCCCDED1B7F /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
@@ -143,6 +145,7 @@
 				051CBB210BBD8F5CE1CA5354 /* Assets.xcassets */,
 				00FD7F53330E51A5C925F6C9 /* Preview Content */,
 				D60181F3A0C2E9786757F731 /* Info.plist */,
+				D9F5B02C8E3A5167B2C4D6E8 /* PrivacyInfo.xcprivacy */,
 			);
 			path = RoadRageWallah;
 			sourceTree = "<group>";
@@ -299,6 +302,7 @@
 			files = (
 				95F893ABF8DE2704294E63B9 /* Assets.xcassets in Resources */,
 				B774A2A634DD97EE724C151D /* Preview Content in Resources */,
+				C8E4A91B7D2F4056A1B3C5D7 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -410,7 +414,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"RoadRageWallah/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -434,7 +438,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"RoadRageWallah/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -457,7 +461,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0.0;
@@ -474,7 +478,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0.0;
