@@ -40,6 +40,34 @@ final class MumbaiObstacleNode: SCNNode {
         }
     }
 
+    var hitHalfWidth: Float {
+        switch kind {
+        case .kaaliPeeliTaxi:
+            return 1.05
+        case .streetHandcart:
+            return 0.95
+        case .pothole:
+            return 0.82
+        case .monsoonPuddle:
+            return 0.98
+        case .cuttingChai, .steelDabbaLock, .lunchRush:
+            return 0.88
+        }
+    }
+
+    var pickupTint: UIColor {
+        switch kind {
+        case .cuttingChai:
+            return MumbaiPalette.chaiGlow
+        case .steelDabbaLock:
+            return MumbaiPalette.lock
+        case .lunchRush:
+            return MumbaiPalette.lunch
+        default:
+            return .white
+        }
+    }
+
     init(kind: MumbaiPickupKind, lane: Int) {
         self.kind = kind
         self.lane = InputController.clampLane(lane)
@@ -90,6 +118,8 @@ final class MumbaiObstacleNode: SCNNode {
             eulerAngles.y = time * 1.6
         case .streetHandcart:
             eulerAngles.z = sin(time * 3) * 0.03
+        case .kaaliPeeliTaxi:
+            eulerAngles.y = sin(time * 1.4) * 0.015
         default:
             break
         }

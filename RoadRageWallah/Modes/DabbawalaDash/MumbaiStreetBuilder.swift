@@ -38,9 +38,16 @@ final class MumbaiStreetBuilder {
         root.name = "mumbai-segment-\(index)"
 
         let road = SCNNode(geometry: SCNBox(width: 8.0, height: 0.08, length: CGFloat(segmentLength), chamferRadius: 0))
-        road.geometry?.firstMaterial = material(MumbaiPalette.asphalt)
+        road.geometry?.firstMaterial = textured(MumbaiSignage.asphaltTexture(), fallback: MumbaiPalette.asphalt)
         road.position = SCNVector3(0, -0.04, 0)
         root.addChildNode(road)
+
+        for edgeX: Float in [-3.85, 3.85] {
+            let edge = SCNNode(geometry: SCNBox(width: 0.08, height: 0.018, length: CGFloat(segmentLength), chamferRadius: 0))
+            edge.geometry?.firstMaterial = material(MumbaiPalette.lanePaint)
+            edge.position = SCNVector3(edgeX, 0.02, 0)
+            root.addChildNode(edge)
+        }
 
         for laneMarkX: Float in [-1.2, 1.2] {
             var z: Float = -segmentLength / 2 + 1.2
@@ -53,6 +60,7 @@ final class MumbaiStreetBuilder {
             }
         }
 
+        addManhole(to: root, x: Float.random(in: -1.6...1.6, using: &rng), z: Float.random(in: -5...5, using: &rng))
         addCurb(to: root, x: -4.35)
         addCurb(to: root, x: 4.35)
         addSidewalk(to: root, x: -6.3)
@@ -69,6 +77,13 @@ final class MumbaiStreetBuilder {
         addPlant(to: root, x: 5.15, z: -1.8)
         addLamp(to: root, x: -4.7, z: 0.4)
         addLamp(to: root, x: 4.7, z: -4.8)
+        addCrate(to: root, x: -5.4, z: 4.6)
+        addHydrant(to: root, x: 5.35, z: 2.4)
+        if Bool.random(using: &rng) {
+            addScooter(to: root, x: -5.7, z: -0.6)
+        } else {
+            addScooter(to: root, x: 5.7, z: 0.8)
+        }
         addBunting(to: root)
         return root
     }
@@ -82,20 +97,41 @@ final class MumbaiStreetBuilder {
                 sign.geometry?.firstMaterial?.diffuse.contents = MumbaiSignage.shopTexture(named: shop, fill: color)
             }
         }
+        for child in segment.childNodes where child.name == "awning" {
+            child.geometry?.firstMaterial?.diffuse.contents = MumbaiPalette.awnings.randomElement(using: &rng) ?? MumbaiPalette.saffron
+        }
+        if let scooter = segment.childNode(withName: "scooter", recursively: false) {
+            scooter.position.x = Bool.random(using: &rng) ? -5.7 : 5.7
+            scooter.position.z = Float.random(in: -2.2...2.2, using: &rng)
+        }
+        if let crate = segment.childNode(withName: "crate", recursively: false) {
+            crate.position.z = Float.random(in: 3.2...6.4, using: &rng)
+        }
     }
 
     private func addCurb(to root: SCNNode, x: Float) {
         let curb = SCNNode(geometry: SCNBox(width: 0.32, height: 0.22, length: CGFloat(segmentLength), chamferRadius: 0.02))
-        curb.geometry?.firstMaterial = material(MumbaiPalette.curb)
+        curb.geometry?.firstMaterial = textured(MumbaiSignage.curbTexture(), fallback: MumbaiPalette.curb)
         curb.position = SCNVector3(x, 0.07, 0)
         root.addChildNode(curb)
     }
 
     private func addSidewalk(to root: SCNNode, x: Float) {
         let walk = SCNNode(geometry: SCNBox(width: 2.5, height: 0.14, length: CGFloat(segmentLength), chamferRadius: 0))
-        walk.geometry?.firstMaterial = material(MumbaiPalette.sidewalk)
+        walk.geometry?.firstMaterial = textured(MumbaiSignage.sidewalkTexture(), fallback: MumbaiPalette.sidewalk)
         walk.position = SCNVector3(x, 0.02, 0)
         root.addChildNode(walk)
+    }
+
+    private func addManhole(to root: SCNNode, x: Float, z: Float) {
+        let cover = SCNNode(geometry: SCNCylinder(radius: 0.28, height: 0.02))
+        cover.geometry?.firstMaterial = material(UIColor(hex: 0x4A4E56))
+        cover.position = SCNVector3(x, 0.015, z)
+        root.addChildNode(cover)
+        let ring = SCNNode(geometry: SCNTorus(ringRadius: 0.28, pipeRadius: 0.018))
+        ring.geometry?.firstMaterial = material(UIColor(hex: 0x2A2C30))
+        ring.position = SCNVector3(x, 0.02, z)
+        root.addChildNode(ring)
     }
 
     private func addStorefront(to root: SCNNode, x: Float, z: Float, facingRight: Bool) {
@@ -121,11 +157,27 @@ final class MumbaiStreetBuilder {
 
         let awningColor = MumbaiPalette.awnings.randomElement(using: &rng) ?? MumbaiPalette.saffron
         let awning = SCNNode(geometry: SCNBox(width: 1.2, height: 0.08, length: 3.5, chamferRadius: 0.02))
+        awning.name = "awning"
         awning.geometry?.firstMaterial = material(awningColor)
         let awningX = facingRight ? x + 1.75 : x - 1.75
         awning.position = SCNVector3(awningX, 2.22, z)
         awning.eulerAngles.z = facingRight ? -0.18 : 0.18
         root.addChildNode(awning)
+
+        let door = SCNNode(geometry: SCNBox(width: 0.08, height: 1.35, length: 0.72, chamferRadius: 0.02))
+        door.geometry?.firstMaterial = material(UIColor(hex: 0x5A3A22))
+        door.position = SCNVector3(facingRight ? x + 1.62 : x - 1.62, 0.78, z + 1.35)
+        root.addChildNode(door)
+
+        let ac = SCNNode(geometry: SCNBox(width: 0.28, height: 0.32, length: 0.55, chamferRadius: 0.03))
+        ac.geometry?.firstMaterial = material(UIColor(hex: 0xD8DDE4))
+        ac.position = SCNVector3(facingRight ? x + 1.78 : x - 1.78, 3.15, z - 1.45)
+        root.addChildNode(ac)
+
+        let pipe = SCNNode(geometry: SCNCylinder(radius: 0.035, height: 2.4))
+        pipe.geometry?.firstMaterial = material(UIColor(hex: 0x8A9098))
+        pipe.position = SCNVector3(facingRight ? x + 1.68 : x - 1.68, 1.3, z - 1.9)
+        root.addChildNode(pipe)
 
         if shop == "REGAL CINEMA" {
             let marquee = SCNNode(geometry: SCNBox(width: 0.18, height: 0.28, length: 3.2, chamferRadius: 0.02))
@@ -229,10 +281,60 @@ final class MumbaiStreetBuilder {
         }
     }
 
+    private func addCrate(to root: SCNNode, x: Float, z: Float) {
+        let crate = SCNNode(geometry: SCNBox(width: 0.42, height: 0.36, length: 0.42, chamferRadius: 0.02))
+        crate.name = "crate"
+        crate.geometry?.firstMaterial = material(MumbaiPalette.wood)
+        crate.position = SCNVector3(x, 0.28, z)
+        root.addChildNode(crate)
+        let lid = SCNNode(geometry: SCNBox(width: 0.44, height: 0.04, length: 0.44, chamferRadius: 0.01))
+        lid.geometry?.firstMaterial = material(UIColor(hex: 0x6E4520))
+        lid.position = SCNVector3(0, 0.20, 0)
+        crate.addChildNode(lid)
+    }
+
+    private func addHydrant(to root: SCNNode, x: Float, z: Float) {
+        let body = SCNNode(geometry: SCNCylinder(radius: 0.09, height: 0.38))
+        body.geometry?.firstMaterial = material(UIColor(hex: 0xD23A32))
+        body.position = SCNVector3(x, 0.28, z)
+        root.addChildNode(body)
+        let cap = SCNNode(geometry: SCNSphere(radius: 0.08))
+        cap.geometry?.firstMaterial = material(UIColor(hex: 0xB02A24))
+        cap.position = SCNVector3(x, 0.50, z)
+        root.addChildNode(cap)
+    }
+
+    private func addScooter(to root: SCNNode, x: Float, z: Float) {
+        let scooter = SCNNode()
+        scooter.name = "scooter"
+        scooter.position = SCNVector3(x, 0, z)
+        scooter.eulerAngles.y = x < 0 ? 0.4 : -0.4
+
+        let body = SCNNode(geometry: SCNBox(width: 0.28, height: 0.22, length: 0.85, chamferRadius: 0.05))
+        body.geometry?.firstMaterial = material(UIColor(hex: 0x3D8BFF))
+        body.position = SCNVector3(0, 0.38, 0)
+        scooter.addChildNode(body)
+        let seat = SCNNode(geometry: SCNBox(width: 0.22, height: 0.08, length: 0.32, chamferRadius: 0.03))
+        seat.geometry?.firstMaterial = material(UIColor(hex: 0x2A241C))
+        seat.position = SCNVector3(0, 0.52, 0.12)
+        scooter.addChildNode(seat)
+        for wz: Float in [-0.28, 0.30] {
+            let wheel = SCNNode(geometry: SCNCylinder(radius: 0.14, height: 0.08))
+            wheel.geometry?.firstMaterial = material(UIColor(white: 0.08, alpha: 1))
+            wheel.eulerAngles.z = Float.pi / 2
+            wheel.position = SCNVector3(0, 0.14, wz)
+            scooter.addChildNode(wheel)
+        }
+        root.addChildNode(scooter)
+    }
+
     private func swayPalms(on segment: SCNNode) {
         let t = Float(CACurrentMediaTime())
         for palm in segment.childNodes where palm.name == "palm" {
             palm.eulerAngles.z = sin(t * 1.4 + palm.position.x) * 0.06
+        }
+        for child in segment.childNodes where child.geometry is SCNPyramid {
+            child.eulerAngles.z = sin(t * 3.2 + child.position.x) * 0.12
         }
     }
 
@@ -248,6 +350,21 @@ final class MumbaiStreetBuilder {
         material.locksAmbientWithDiffuse = true
         if emission {
             material.emission.contents = color
+            material.lightingModel = .constant
+        }
+        return material
+    }
+
+    private func textured(_ image: UIImage, fallback: UIColor) -> SCNMaterial {
+        let material = SCNMaterial()
+        material.diffuse.contents = image
+        material.diffuse.wrapS = .repeat
+        material.diffuse.wrapT = .repeat
+        material.diffuse.contentsTransform = SCNMatrix4MakeScale(2, 4, 1)
+        material.locksAmbientWithDiffuse = true
+        material.lightingModel = .blinn
+        if image.size == .zero {
+            material.diffuse.contents = fallback
         }
         return material
     }

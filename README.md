@@ -8,7 +8,7 @@ No third-party packages. Swift 5.9. Portrait iPhone and iPad.
 
 Ride a dabbawala bicycle down a three-lane Mumbai street with a wobbling 4-tier steel tiffin stack. The home screen, HUD, and SceneKit world use a Mumbai twilight-to-marigold arcade look with Art Deco storefronts, Kaali-Peeli taxis, and cutting-chai boosts.
 
-- Swipe left / right to change lanes
+- Swipe left / right to change lanes (the pan registers as soon as the finger travels far enough)
 - Swipe up to jump potholes, monsoon puddles, and handcarts
 - Swipe down to steady the dabba stack
 - Collect **Cutting Chai** and tap **BOOST** (or tap the road) for a nitro burst
@@ -59,6 +59,7 @@ RoadRageWallah/
     GameState.swift             SwiftUI ObservableObject run state
     RunnerEngine.swift          60 fps SCNSceneRendererDelegate loop
     InputController.swift       Swipe/tap queue + lane clamping
+    RideFeel.swift              Lane spring, speed smoothing, collision overlap
     HapticsManager.swift        UIKit feedback
     LeaderboardService.swift    Local UserDefaults board + Game Center stub
   Modes/
@@ -84,7 +85,7 @@ In Xcode, choose Product → Test, or:
 xcodebuild test -scheme RoadRageWallah -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
-Coverage includes `TiffinBalanceSystem`, scoring / combo / Mumbai ranks, lane clamping, and `LocalLeaderboardService`.
+Coverage includes `TiffinBalanceSystem`, scoring / combo / Mumbai ranks, lane clamping, ride feel (lane spring, speed ramp, world-X collisions, swipe classification), and `LocalLeaderboardService`.
 
 ## Controls reminder
 

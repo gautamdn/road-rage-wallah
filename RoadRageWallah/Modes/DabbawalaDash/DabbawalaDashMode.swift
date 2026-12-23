@@ -193,7 +193,11 @@ final class DabbawalaDashSession: GameSession {
     private var scoring = RunScoring()
     private var lane = 1
     private var targetX: Float = 0
+    private var laneMotion = LaneMotion(x: 0, targetX: 0)
+    private var speedSmoother = SpeedSmoother(value: 13.5)
     private var jumpTimer: Float = 0
+    private var landingTimer: Float = 0
+    private var wasAirborne = false
     private var slowTimer: Float = 0
     private var spawnCooldown: Float = 0.8
     private var elapsed: Float = 0
@@ -203,9 +207,14 @@ final class DabbawalaDashSession: GameSession {
     private var lunchTimer: Float = 0
     private var invulnerableTimer: Float = 0
     private var finished = false
+    private var cameraX: Float = 0
+    private var cameraY: Float = 5.4
+    private var cameraFOV: CGFloat = 58
+    private let speedStreaks = MumbaiVFX.makeSpeedStreaks()
     private var rng = SystemRandomNumberGenerator()
 
-    private let jumpDuration: Float = 0.58
+    private let jumpDuration: Float = 0.62
+    private let landingDuration: Float = 0.18
     private let recycleZ: Float = 18
     private let spawnZ: Float = -96
 
@@ -228,7 +237,16 @@ final class DabbawalaDashSession: GameSession {
         scoring.reset()
         lane = 1
         targetX = InputController.laneX(lane)
+        laneMotion.reset(x: targetX)
+        speedSmoother.reset(mode.baseSpeed)
+        jumpTimer = 0
+        landingTimer = 0
+        wasAirborne = false
+        cameraX = 0
+        cameraY = 5.4
+        cameraFOV = 58
         bike.position = SCNVector3(targetX, 0, 0)
+        bike.eulerAngles = SCNVector3Zero
         publishHUD()
         DispatchQueue.main.async { [haptics] in
             haptics.prepare()
@@ -276,10 +294,19 @@ final class DabbawalaDashSession: GameSession {
         scoring.addDistance(currentSpeed * dt)
         bike.applyWobble(tilt: balance.tilt, tiffinsRemaining: balance.tiffinsRemaining)
         bike.spinWheels(speed: currentSpeed, dt: dt)
+        let squash = landingTimer > 0 ? landingTimer / landingDuration : 0
+        bike.applyRide(
+            speed: currentSpeed,
+            dt: dt,
+            lateralVelocity: laneMotion.velocity,
+            airborne: isAirborne,
+            landingSquash: squash
+        )
+        updateCamera(dt: dt)
         publishHUD()
     }
 
-    private var currentSpeed: Float {
+    private var targetSpeed: Float {
         var speed = mode.baseSpeed + min(elapsed * 0.18, 10)
         if chaiTimer > 0 {
             speed *= mode.boostSpeedMultiplier
@@ -288,6 +315,10 @@ final class DabbawalaDashSession: GameSession {
             speed *= 0.72
         }
         return speed
+    }
+
+    private var currentSpeed: Float {
+        speedSmoother.value
     }
 
     private var isAirborne: Bool {
@@ -331,8 +362,13 @@ final class DabbawalaDashSession: GameSession {
         cameraNode.camera?.zFar = 160
         cameraNode.camera?.fieldOfView = 58
         cameraNode.camera?.wantsHDR = true
+        cameraNode.camera?.wantsExposureAdaptation = false
+        cameraNode.camera?.bloomIntensity = 0.48
+        cameraNode.camera?.bloomThreshold = 0.68
+        cameraNode.camera?.bloomBlurRadius = 7
         cameraNode.position = SCNVector3(0, 5.4, 9.2)
         cameraNode.look(at: SCNVector3(0, 1.1, -8))
+        cameraNode.addParticleSystem(speedStreaks)
         scene.rootNode.addChildNode(cameraNode)
 
         bike.position = SCNVector3(0, 0, 0)
@@ -402,6 +438,8 @@ final class DabbawalaDashSession: GameSession {
 
     private func tickTimers(dt: Float) {
         jumpTimer = max(0, jumpTimer - dt)
+        landingTimer = max(0, landingTimer - dt)
+        speedSmoother.update(toward: targetSpeed, deltaTime: dt)
         slowTimer = max(0, slowTimer - dt)
         chaiTimer = max(0, chaiTimer - dt)
         lockTimer = max(0, lockTimer - dt)
@@ -441,19 +479,54 @@ final class DabbawalaDashSession: GameSession {
     }
 
     private func updateBike(dt: Float) {
-        let currentX = bike.position.x
-        let blended = currentX + (targetX - currentX) * min(1, dt * 12)
-        bike.position.x = blended
+        laneMotion.targetX = targetX
+        laneMotion.update(deltaTime: dt)
+        bike.position.x = laneMotion.x
 
         if jumpTimer > 0 {
             let t = 1 - (jumpTimer / jumpDuration)
             let height = sin(t * Float.pi) * 1.15
             bike.position.y = height
+            wasAirborne = true
         } else {
-            bike.position.y = 0
+            if wasAirborne {
+                wasAirborne = false
+                landingTimer = landingDuration
+                MumbaiVFX.landingDust(at: bike.position, in: scene.rootNode)
+                DispatchQueue.main.async { [haptics] in
+                    haptics.landing()
+                }
+            }
+            if landingTimer > 0 {
+                let t = 1 - (landingTimer / landingDuration)
+                bike.position.y = sin(t * Float.pi) * 0.07
+            } else {
+                bike.position.y = 0
+            }
         }
+    }
 
-        cameraNode.position.x = bike.position.x * 0.28
+    private func updateCamera(dt: Float) {
+        let follow = min(1, dt * 6.5)
+        cameraX += (bike.position.x * 0.46 - cameraX) * follow
+        let bob = sin(elapsed * 7.2) * 0.035
+        let jumpFollow = bike.position.y * 0.16
+        cameraY += ((5.4 + bob + jumpFollow) - cameraY) * min(1, dt * 8)
+        cameraNode.position = SCNVector3(cameraX, cameraY, 9.2)
+
+        let speedT = min(1, max(0, (currentSpeed - mode.baseSpeed) / 16))
+        let boostT: Float = chaiTimer > 0 ? 1 : 0
+        let targetFOV = CGFloat(58 + speedT * 5.5 + boostT * 2.4)
+        cameraFOV += (targetFOV - cameraFOV) * CGFloat(min(1, dt * 3.2))
+        cameraNode.camera?.fieldOfView = cameraFOV
+
+        let lookX = bike.position.x * 0.22
+        cameraNode.look(at: SCNVector3(lookX, 1.15 + bike.position.y * 0.2, -8.4))
+        cameraNode.eulerAngles.z = laneMotion.velocity * -0.012
+
+        let streakRate = CGFloat(max(0, currentSpeed - 12) * 3.4 + (chaiTimer > 0 ? 28 : 0))
+        speedStreaks.birthRate = streakRate
+        speedStreaks.particleVelocity = CGFloat(currentSpeed * 0.9)
     }
 
     private func spawnPickup() {
@@ -475,13 +548,26 @@ final class DabbawalaDashSession: GameSession {
 
     private func collide() {
         for pickup in livePickups where !pickup.consumed {
-            let sameLane = pickup.lane == lane && abs(pickup.position.x - bike.position.x) < 1.15
-            let close = abs(pickup.position.z - bike.position.z) < pickup.hitDepth
-            let near = abs(pickup.position.z - bike.position.z) < pickup.hitDepth + 0.85
-            if pickup.kind == .monsoonPuddle, sameLane, near {
+            let overlapping = CollisionMath.overlaps(
+                bikeX: bike.position.x,
+                bikeZ: bike.position.z,
+                pickupX: pickup.position.x,
+                pickupZ: pickup.position.z,
+                halfWidth: pickup.hitHalfWidth,
+                halfDepth: pickup.hitDepth
+            )
+            let near = CollisionMath.overlaps(
+                bikeX: bike.position.x,
+                bikeZ: bike.position.z,
+                pickupX: pickup.position.x,
+                pickupZ: pickup.position.z,
+                halfWidth: pickup.hitHalfWidth,
+                halfDepth: pickup.hitDepth + 0.85
+            )
+            if pickup.kind == .monsoonPuddle, near {
                 pickup.splashIfNeeded()
             }
-            guard sameLane, close else { continue }
+            guard overlapping else { continue }
             resolve(pickup)
         }
     }
@@ -493,6 +579,7 @@ final class DabbawalaDashSession: GameSession {
             pickup.consumed = true
             pickup.opacity = 0.35
             balance.applyPothole()
+            MumbaiVFX.impactDust(at: pickup.position, in: scene.rootNode)
         case .monsoonPuddle:
             pickup.splashIfNeeded()
             if isAirborne { return }
@@ -503,15 +590,18 @@ final class DabbawalaDashSession: GameSession {
         case .kaaliPeeliTaxi:
             if invulnerableTimer > 0 { return }
             pickup.consumed = true
+            MumbaiVFX.crashBurst(at: bike.position, in: scene.rootNode)
             endRun(reason: "A Kaali-Peeli taxi cut across the dabba line.")
         case .streetHandcart:
             if isAirborne || invulnerableTimer > 0 { return }
             pickup.consumed = true
+            MumbaiVFX.crashBurst(at: bike.position, in: scene.rootNode)
             endRun(reason: "The lunch run clipped a street handcart.")
         case .cuttingChai:
             pickup.collect()
             chaiCharge = 1
             scoring.collectPickup()
+            MumbaiVFX.pickupBurst(at: pickup.position, color: pickup.pickupTint, in: scene.rootNode)
             DispatchQueue.main.async { [haptics] in
                 haptics.pickup()
             }
@@ -519,6 +609,7 @@ final class DabbawalaDashSession: GameSession {
             pickup.collect()
             lockTimer = 6.0
             scoring.collectPickup()
+            MumbaiVFX.pickupBurst(at: pickup.position, color: pickup.pickupTint, in: scene.rootNode)
             DispatchQueue.main.async { [haptics] in
                 haptics.pickup()
             }
@@ -526,6 +617,7 @@ final class DabbawalaDashSession: GameSession {
             pickup.collect()
             lunchTimer = 7.0
             scoring.collectPickup()
+            MumbaiVFX.pickupBurst(at: pickup.position, color: pickup.pickupTint, in: scene.rootNode)
             DispatchQueue.main.async { [haptics] in
                 haptics.pickup()
             }

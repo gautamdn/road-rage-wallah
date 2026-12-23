@@ -77,36 +77,46 @@ struct SceneKitGameView: UIViewRepresentable {
             engine.teardown()
         }
 
+        private var panConsumed = false
+
         func installGestures(on view: SCNView) {
-            let directions: [(UISwipeGestureRecognizer.Direction, GameInput)] = [
-                (.left, .swipeLeft),
-                (.right, .swipeRight),
-                (.up, .swipeUp),
-                (.down, .swipeDown)
-            ]
-            for (direction, inputEvent) in directions {
-                let swipe = UISwipeGestureRecognizer(target: self, action: #selector(handleSwipe(_:)))
-                swipe.direction = direction
-                swipe.cancelsTouchesInView = false
-                view.addGestureRecognizer(swipe)
-                swipe.accessibilityHint = String(describing: inputEvent)
-            }
+            let pan = UIPanGestureRecognizer(target: self, action: #selector(handlePan(_:)))
+            pan.maximumNumberOfTouches = 1
+            pan.cancelsTouchesInView = false
+            view.addGestureRecognizer(pan)
+
             let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
             tap.cancelsTouchesInView = false
             view.addGestureRecognizer(tap)
         }
 
-        @objc private func handleSwipe(_ gesture: UISwipeGestureRecognizer) {
+        @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
             guard gameState.phase == .playing else { return }
-            switch gesture.direction {
-            case .left:
-                input.enqueue(.swipeLeft)
-            case .right:
-                input.enqueue(.swipeRight)
-            case .up:
-                input.enqueue(.swipeUp)
-            case .down:
-                input.enqueue(.swipeDown)
+            switch gesture.state {
+            case .began:
+                panConsumed = false
+            case .changed:
+                guard !panConsumed else { return }
+                let translation = gesture.translation(in: gesture.view)
+                if let event = SwipeClassifier.classify(
+                    dx: translation.x,
+                    dy: translation.y,
+                    threshold: SwipeClassifier.distanceThreshold
+                ) {
+                    panConsumed = true
+                    input.enqueue(event)
+                }
+            case .ended, .cancelled:
+                guard !panConsumed else { return }
+                let velocity = gesture.velocity(in: gesture.view)
+                if let event = SwipeClassifier.classify(
+                    dx: velocity.x,
+                    dy: velocity.y,
+                    threshold: SwipeClassifier.flickThreshold
+                ) {
+                    panConsumed = true
+                    input.enqueue(event)
+                }
             default:
                 break
             }
