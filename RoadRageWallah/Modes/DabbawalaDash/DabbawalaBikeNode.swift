@@ -59,11 +59,11 @@ final class DabbawalaBikeNode: SCNNode {
         frontSteer.eulerAngles.y = steer
         leanNode.eulerAngles.y = steer * 0.35
 
-        let cadence = airborne ? 0.35 : 1.0
+        let cadence: Float = airborne ? 0.35 : 1.0
         pedalAngle += speed * dt * 1.55 * cadence
         crank.eulerAngles.x = pedalAngle
         poseLeg(thigh: thighL, shin: shinL, phase: pedalAngle, side: -1, airborne: airborne)
-        poseLeg(thigh: thighR, shin: shinR, phase: pedalAngle + .pi, side: 1, airborne: airborne)
+        poseLeg(thigh: thighR, shin: shinR, phase: pedalAngle + Float.pi, side: 1, airborne: airborne)
 
         let bob = airborne ? 0.04 : sin(pedalAngle * 2) * 0.018
         riderRoot.position.y = bob
