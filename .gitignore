@@ -44,6 +44,8 @@ Icon?
 
 # Netlify / local tooling leftovers
 .netlify
+web/node_modules/
+web/dist/
 
 # Secrets
 *.mobileprovision
