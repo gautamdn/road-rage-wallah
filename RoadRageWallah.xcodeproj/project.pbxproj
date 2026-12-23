@@ -12,6 +12,9 @@
 		BC2025704D70338E00AED0AA /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB23C0C53F421935CD97811 /* GameState.swift */; };
 		400CA97309B2BB4C232B6B2A /* RunnerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */; };
 		AA6DA72AA994C6E7A61F8FDA /* InputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DB5717EA29FB812BAC7217 /* InputController.swift */; };
+		A11CE00151DE4F0015104001 /* RideFeel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104002 /* RideFeel.swift */; };
+		A11CE00151DE4F0015104003 /* MumbaiVFX.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104004 /* MumbaiVFX.swift */; };
+		A11CE00151DE4F0015104005 /* RideFeelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104006 /* RideFeelTests.swift */; };
 		F8353628245BB6583B414BC2 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B26B74F61901EBCE09EB59F /* HapticsManager.swift */; };
 		E4E54379D6F5A96A584FB823 /* LeaderboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03B2191CFA85A632C311670 /* LeaderboardService.swift */; };
 		22FE54A41D0E4901711C1D23 /* DabbawalaDashMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */; };
@@ -64,6 +67,9 @@
 		6DB23C0C53F421935CD97811 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerEngine.swift; sourceTree = "<group>"; };
 		D6DB5717EA29FB812BAC7217 /* InputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputController.swift; sourceTree = "<group>"; };
+		A11CE00151DE4F0015104002 /* RideFeel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideFeel.swift; sourceTree = "<group>"; };
+		A11CE00151DE4F0015104004 /* MumbaiVFX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiVFX.swift; sourceTree = "<group>"; };
+		A11CE00151DE4F0015104006 /* RideFeelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideFeelTests.swift; sourceTree = "<group>"; };
 		7B26B74F61901EBCE09EB59F /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
 		D03B2191CFA85A632C311670 /* LeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardService.swift; sourceTree = "<group>"; };
 		063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DabbawalaDashMode.swift; sourceTree = "<group>"; };
@@ -165,6 +171,7 @@
 				6DB23C0C53F421935CD97811 /* GameState.swift */,
 				3079549B38DB4CE89B6CA5BF /* RunnerEngine.swift */,
 				D6DB5717EA29FB812BAC7217 /* InputController.swift */,
+				A11CE00151DE4F0015104002 /* RideFeel.swift */,
 				7B26B74F61901EBCE09EB59F /* HapticsManager.swift */,
 				D03B2191CFA85A632C311670 /* LeaderboardService.swift */,
 			);
@@ -189,6 +196,7 @@
 				FA44FD0809991BB4F2C4D22E /* MumbaiStreetBuilder.swift */,
 				22A5C19FDC5BE2086A0F7082 /* MumbaiObstacleNode.swift */,
 				D2B02F81C5E350A1B9D4E2F3 /* MumbaiSignage.swift */,
+				A11CE00151DE4F0015104004 /* MumbaiVFX.swift */,
 			);
 			path = DabbawalaDash;
 			sourceTree = "<group>";
@@ -215,6 +223,7 @@
 				0D8986CCDA0F17709ACCDBAE /* ScoringAndRankTests.swift */,
 				BC774EA3F57AF3909714F611 /* LaneClampingTests.swift */,
 				FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */,
+				A11CE00151DE4F0015104006 /* RideFeelTests.swift */,
 			);
 			path = RoadRageWallahTests;
 			sourceTree = "<group>";
@@ -325,6 +334,8 @@
 				BC2025704D70338E00AED0AA /* GameState.swift in Sources */,
 				400CA97309B2BB4C232B6B2A /* RunnerEngine.swift in Sources */,
 				AA6DA72AA994C6E7A61F8FDA /* InputController.swift in Sources */,
+				A11CE00151DE4F0015104001 /* RideFeel.swift in Sources */,
+				A11CE00151DE4F0015104003 /* MumbaiVFX.swift in Sources */,
 				F8353628245BB6583B414BC2 /* HapticsManager.swift in Sources */,
 				E4E54379D6F5A96A584FB823 /* LeaderboardService.swift in Sources */,
 				22FE54A41D0E4901711C1D23 /* DabbawalaDashMode.swift in Sources */,
@@ -353,6 +364,7 @@
 				76DD58E768ABB3127F98A72F /* ScoringAndRankTests.swift in Sources */,
 				D62D32FA6664219B3BEB6824 /* LaneClampingTests.swift in Sources */,
 				45F0EF734104B63F9796118B /* LocalLeaderboardServiceTests.swift in Sources */,
+				A11CE00151DE4F0015104005 /* RideFeelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -4,15 +4,30 @@ import UIKit
 /// Procedural low-poly dabbawala bicycle: white kurta rider, spinning wheels, wooden rack,
 /// and a 4-tier steel tiffin tower whose dabbas tilt with the wobble simulation.
 final class DabbawalaBikeNode: SCNNode {
+    private let leanNode = SCNNode()
+    private let riderRoot = SCNNode()
+    private let frontSteer = SCNNode()
     private let frontWheel = SCNNode()
     private let rearWheel = SCNNode()
+    private let crank = SCNNode()
+    private let pedalL = SCNNode()
+    private let pedalR = SCNNode()
+    private let thighL = SCNNode()
+    private let thighR = SCNNode()
+    private let shinL = SCNNode()
+    private let shinR = SCNNode()
     private let tiffinStack = SCNNode()
     private var tiffinTiers: [SCNNode] = []
     private var wheelAngle: Float = 0
+    private var pedalAngle: Float = 0
+    private var lean: Float = 0
+    private var steer: Float = 0
 
     override init() {
         super.init()
         name = "dabbawala-bike"
+        addChildNode(leanNode)
+        leanNode.addChildNode(riderRoot)
         buildBicycle()
         buildRider()
         buildTiffins()
@@ -26,6 +41,36 @@ final class DabbawalaBikeNode: SCNNode {
         wheelAngle += speed * dt * 1.8
         frontWheel.eulerAngles.x = wheelAngle
         rearWheel.eulerAngles.x = wheelAngle
+    }
+
+    func applyRide(
+        speed: Float,
+        dt: Float,
+        lateralVelocity: Float,
+        airborne: Bool,
+        landingSquash: Float
+    ) {
+        let targetLean = max(-0.34, min(0.34, -lateralVelocity * 0.07))
+        lean += (targetLean - lean) * min(1, dt * 10)
+        leanNode.eulerAngles.z = lean
+
+        let targetSteer = max(-0.42, min(0.42, lateralVelocity * 0.07))
+        steer += (targetSteer - steer) * min(1, dt * 12)
+        frontSteer.eulerAngles.y = steer
+        leanNode.eulerAngles.y = steer * 0.35
+
+        let cadence: Float = airborne ? 0.35 : 1.0
+        pedalAngle += speed * dt * 1.55 * cadence
+        crank.eulerAngles.x = pedalAngle
+        poseLeg(thigh: thighL, shin: shinL, phase: pedalAngle, side: -1, airborne: airborne)
+        poseLeg(thigh: thighR, shin: shinR, phase: pedalAngle + Float.pi, side: 1, airborne: airborne)
+
+        let bob = airborne ? 0.04 : sin(pedalAngle * 2) * 0.018
+        riderRoot.position.y = bob
+        riderRoot.eulerAngles.x = airborne ? -0.08 : sin(pedalAngle * 2) * 0.03
+
+        let squash = max(0, min(1, landingSquash))
+        leanNode.scale = SCNVector3(1 + squash * 0.08, 1 - squash * 0.16, 1 + squash * 0.08)
     }
 
     func applyWobble(tilt: Float, tiffinsRemaining: Int) {
@@ -54,6 +99,18 @@ final class DabbawalaBikeNode: SCNNode {
         top.isHidden = true
     }
 
+    private func poseLeg(thigh: SCNNode, shin: SCNNode, phase: Float, side: Float, airborne: Bool) {
+        let swing = sin(phase)
+        if airborne {
+            thigh.eulerAngles.x = 0.95
+            shin.eulerAngles.x = -0.85
+        } else {
+            thigh.eulerAngles.x = 0.42 + swing * 0.38
+            shin.eulerAngles.x = -0.55 - swing * 0.42
+        }
+        thigh.eulerAngles.z = side * 0.04
+    }
+
     private func tiltHint() -> Float {
         tiffinStack.eulerAngles.z >= 0 ? 0.8 : -0.8
     }
@@ -61,11 +118,12 @@ final class DabbawalaBikeNode: SCNNode {
     private func buildBicycle() {
         rearWheel.addChildNode(makeWheel())
         rearWheel.position = SCNVector3(0, 0.38, 0.62)
-        addChildNode(rearWheel)
+        leanNode.addChildNode(rearWheel)
 
         frontWheel.addChildNode(makeWheel())
-        frontWheel.position = SCNVector3(0, 0.38, -0.62)
-        addChildNode(frontWheel)
+        frontSteer.position = SCNVector3(0, 0.38, -0.62)
+        frontSteer.addChildNode(frontWheel)
+        leanNode.addChildNode(frontSteer)
 
         addTube(from: SCNVector3(0, 0.42, 0.58), to: SCNVector3(0, 0.92, 0.22), radius: 0.035)
         addTube(from: SCNVector3(0, 0.92, 0.22), to: SCNVector3(0, 0.58, -0.18), radius: 0.035)
@@ -73,37 +131,61 @@ final class DabbawalaBikeNode: SCNNode {
         addTube(from: SCNVector3(0, 0.42, 0.58), to: SCNVector3(0, 0.50, -0.08), radius: 0.03)
         addTube(from: SCNVector3(0, 0.92, 0.22), to: SCNVector3(0, 1.02, -0.42), radius: 0.028)
 
+        let chainRing = SCNNode(geometry: SCNTorus(ringRadius: 0.09, pipeRadius: 0.012))
+        chainRing.geometry?.firstMaterial = metal(MumbaiPalette.steelLid)
+        chainRing.eulerAngles.y = Float.pi / 2
+        crank.position = SCNVector3(0, 0.50, -0.08)
+        crank.addChildNode(chainRing)
+
+        makePedal(pedalL, x: -0.11)
+        makePedal(pedalR, x: 0.11)
+        pedalL.position = SCNVector3(-0.11, -0.16, 0)
+        pedalR.position = SCNVector3(0.11, 0.16, 0)
+        crank.addChildNode(pedalL)
+        crank.addChildNode(pedalR)
+        leanNode.addChildNode(crank)
+
         let seatPost = SCNNode(geometry: SCNCylinder(radius: 0.025, height: 0.22))
         seatPost.geometry?.firstMaterial = metal(MumbaiPalette.steelLid)
         seatPost.position = SCNVector3(0, 0.98, 0.24)
-        addChildNode(seatPost)
+        leanNode.addChildNode(seatPost)
 
         let seat = SCNNode(geometry: SCNBox(width: 0.18, height: 0.06, length: 0.30, chamferRadius: 0.02))
         seat.geometry?.firstMaterial = matte(UIColor(hex: 0x2A241C))
         seat.position = SCNVector3(0, 1.10, 0.26)
-        addChildNode(seat)
+        leanNode.addChildNode(seat)
 
         let stem = SCNNode(geometry: SCNCylinder(radius: 0.022, height: 0.18))
         stem.geometry?.firstMaterial = metal(MumbaiPalette.steel)
         stem.position = SCNVector3(0, 1.08, -0.46)
-        addChildNode(stem)
+        leanNode.addChildNode(stem)
 
         let bars = SCNNode(geometry: SCNCylinder(radius: 0.022, height: 0.56))
         bars.geometry?.firstMaterial = metal(MumbaiPalette.steel)
         bars.eulerAngles.z = Float.pi / 2
         bars.position = SCNVector3(0, 1.16, -0.50)
-        addChildNode(bars)
+        leanNode.addChildNode(bars)
 
         let gripL = SCNNode(geometry: SCNCylinder(radius: 0.03, height: 0.1))
         gripL.geometry?.firstMaterial = matte(UIColor(hex: 0x2A241C))
         gripL.eulerAngles.z = Float.pi / 2
         gripL.position = SCNVector3(-0.28, 1.16, -0.50)
-        addChildNode(gripL)
+        leanNode.addChildNode(gripL)
         let gripR = gripL.clone()
         gripR.position.x = 0.28
-        addChildNode(gripR)
+        leanNode.addChildNode(gripR)
 
         buildWoodenRack()
+    }
+
+    private func makePedal(_ node: SCNNode, x: Float) {
+        let crankArm = SCNNode(geometry: SCNBox(width: 0.025, height: 0.18, length: 0.025, chamferRadius: 0.004))
+        crankArm.geometry?.firstMaterial = metal(MumbaiPalette.steel)
+        crankArm.position = SCNVector3(0, x > 0 ? -0.08 : 0.08, 0)
+        node.addChildNode(crankArm)
+        let plate = SCNNode(geometry: SCNBox(width: 0.08, height: 0.025, length: 0.12, chamferRadius: 0.006))
+        plate.geometry?.firstMaterial = matte(UIColor(hex: 0x2A241C))
+        node.addChildNode(plate)
     }
 
     private func buildWoodenRack() {
@@ -122,63 +204,72 @@ final class DabbawalaBikeNode: SCNNode {
         let railR = railL.clone()
         railR.position.x = 0.20
         rack.addChildNode(railR)
-        addChildNode(rack)
+        leanNode.addChildNode(rack)
     }
 
     private func buildRider() {
         let hips = SCNNode(geometry: SCNBox(width: 0.28, height: 0.16, length: 0.20, chamferRadius: 0.04))
         hips.geometry?.firstMaterial = matte(MumbaiPalette.pajama)
         hips.position = SCNVector3(0, 1.18, 0.16)
-        addChildNode(hips)
+        riderRoot.addChildNode(hips)
 
         let torso = SCNNode(geometry: SCNBox(width: 0.34, height: 0.46, length: 0.22, chamferRadius: 0.05))
         torso.geometry?.firstMaterial = matte(MumbaiPalette.kurta)
         torso.position = SCNVector3(0, 1.42, 0.10)
-        addChildNode(torso)
+        riderRoot.addChildNode(torso)
 
         let collar = SCNNode(geometry: SCNBox(width: 0.16, height: 0.06, length: 0.12, chamferRadius: 0.02))
         collar.geometry?.firstMaterial = matte(MumbaiPalette.kurta)
         collar.position = SCNVector3(0, 1.64, 0.08)
-        addChildNode(collar)
+        riderRoot.addChildNode(collar)
 
         let head = SCNNode(geometry: SCNSphere(radius: 0.13))
         head.geometry?.firstMaterial = matte(MumbaiPalette.skin)
         head.position = SCNVector3(0, 1.74, 0.06)
-        addChildNode(head)
+        riderRoot.addChildNode(head)
 
         let cap = SCNNode(geometry: SCNCylinder(radius: 0.145, height: 0.055))
         cap.geometry?.firstMaterial = matte(MumbaiPalette.gandhiCap)
         cap.position = SCNVector3(0, 1.86, 0.06)
-        addChildNode(cap)
+        riderRoot.addChildNode(cap)
         let capTop = SCNNode(geometry: SCNSphere(radius: 0.12))
         capTop.geometry?.firstMaterial = matte(MumbaiPalette.gandhiCap)
         capTop.scale = SCNVector3(1, 0.45, 1)
         capTop.position = SCNVector3(0, 1.88, 0.06)
-        addChildNode(capTop)
+        riderRoot.addChildNode(capTop)
 
         let armL = SCNNode(geometry: SCNCapsule(capRadius: 0.04, height: 0.42))
         armL.geometry?.firstMaterial = matte(MumbaiPalette.kurta)
         armL.position = SCNVector3(-0.20, 1.36, -0.16)
         armL.eulerAngles.x = 0.85
-        addChildNode(armL)
+        riderRoot.addChildNode(armL)
 
         let armR = armL.clone()
         armR.position.x = 0.20
-        addChildNode(armR)
+        riderRoot.addChildNode(armR)
 
-        let legL = SCNNode(geometry: SCNCapsule(capRadius: 0.045, height: 0.42))
-        legL.geometry?.firstMaterial = matte(MumbaiPalette.pajama)
-        legL.position = SCNVector3(-0.10, 0.92, 0.10)
-        legL.eulerAngles.x = 0.55
-        addChildNode(legL)
-        let legR = legL.clone()
-        legR.position.x = 0.10
-        addChildNode(legR)
+        configureLimb(thighL, radius: 0.048, height: 0.28, color: MumbaiPalette.pajama)
+        configureLimb(thighR, radius: 0.048, height: 0.28, color: MumbaiPalette.pajama)
+        configureLimb(shinL, radius: 0.04, height: 0.26, color: MumbaiPalette.pajama)
+        configureLimb(shinR, radius: 0.04, height: 0.26, color: MumbaiPalette.pajama)
+        thighL.position = SCNVector3(-0.10, 1.08, 0.12)
+        thighR.position = SCNVector3(0.10, 1.08, 0.12)
+        shinL.position = SCNVector3(0, -0.24, 0.02)
+        shinR.position = SCNVector3(0, -0.24, 0.02)
+        thighL.addChildNode(shinL)
+        thighR.addChildNode(shinR)
+        riderRoot.addChildNode(thighL)
+        riderRoot.addChildNode(thighR)
+    }
+
+    private func configureLimb(_ node: SCNNode, radius: CGFloat, height: CGFloat, color: UIColor) {
+        node.geometry = SCNCapsule(capRadius: radius, height: height)
+        node.geometry?.firstMaterial = matte(color)
     }
 
     private func buildTiffins() {
         tiffinStack.position = SCNVector3(0, 0.84, 0.54)
-        addChildNode(tiffinStack)
+        leanNode.addChildNode(tiffinStack)
 
         for index in 0..<4 {
             let tier = SCNNode()
@@ -248,7 +339,7 @@ final class DabbawalaBikeNode: SCNNode {
         tube.geometry?.firstMaterial = matte(MumbaiPalette.bikeFrame)
         tube.position = SCNVector3((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2)
         tube.look(at: to, up: SCNVector3(0, 1, 0), localFront: SCNVector3(0, 1, 0))
-        addChildNode(tube)
+        leanNode.addChildNode(tube)
     }
 
     private func matte(_ color: UIColor) -> SCNMaterial {

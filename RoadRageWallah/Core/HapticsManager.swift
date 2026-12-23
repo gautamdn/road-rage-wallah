@@ -28,6 +28,11 @@ final class HapticsManager {
         medium.prepare()
     }
 
+    func landing() {
+        light.impactOccurred(intensity: 0.85)
+        light.prepare()
+    }
+
     func steady() {
         light.impactOccurred(intensity: 0.7)
         light.prepare()

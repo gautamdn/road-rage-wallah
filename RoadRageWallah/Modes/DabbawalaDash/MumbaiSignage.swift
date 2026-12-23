@@ -2,7 +2,11 @@ import SceneKit
 import UIKit
 
 enum MumbaiSignage {
-    static let shopNames = ["REGAL CINEMA", "IRANI CAFE", "BOMBAY STORE", "SHREE KRIPA"]
+    static let shopNames = [
+        "REGAL CINEMA", "IRANI CAFE", "BOMBAY STORE", "SHREE KRIPA",
+        "KYANI & CO", "DADAR MART", "BANDRA BOOKS", "CST TIFFIN",
+        "LEOPOLD", "CHOR BAZAAR", "MARINE SODA", "PAREL PRESS"
+    ]
 
     private static var cache: [String: UIImage] = [:]
 
@@ -86,6 +90,87 @@ enum MumbaiSignage {
             )
         }
         cache["sky"] = image
+        return image
+    }
+
+    static func asphaltTexture() -> UIImage {
+        if let cached = cache["asphalt"] {
+            return cached
+        }
+        let size = CGSize(width: 256, height: 256)
+        let image = UIGraphicsImageRenderer(size: size).image { context in
+            UIColor(hex: 0x3A3D45).setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            var rng = SystemRandomNumberGenerator()
+            for _ in 0..<280 {
+                let shade = CGFloat.random(in: 0.18...0.30, using: &rng)
+                UIColor(white: shade, alpha: CGFloat.random(in: 0.10...0.22, using: &rng)).setFill()
+                let w = CGFloat.random(in: 1.0...2.6, using: &rng)
+                let h = CGFloat.random(in: 0.8...2.0, using: &rng)
+                let x = CGFloat.random(in: 0...size.width, using: &rng)
+                let y = CGFloat.random(in: 0...size.height, using: &rng)
+                context.fill(CGRect(x: x, y: y, width: w, height: h))
+            }
+            UIColor(white: 0.14, alpha: 0.16).setStroke()
+            for i in 0..<5 {
+                let path = UIBezierPath()
+                let y = CGFloat(22 + i * 46)
+                path.move(to: CGPoint(x: 0, y: y))
+                path.addCurve(
+                    to: CGPoint(x: size.width, y: y + 6),
+                    controlPoint1: CGPoint(x: 70, y: y - 8),
+                    controlPoint2: CGPoint(x: 180, y: y + 10)
+                )
+                path.lineWidth = 1.0
+                path.stroke()
+            }
+            UIColor(hex: 0x32353C, alpha: 0.28).setFill()
+            context.fill(CGRect(x: 48, y: 96, width: 42, height: 18))
+            context.fill(CGRect(x: 158, y: 176, width: 34, height: 14))
+        }
+        cache["asphalt"] = image
+        return image
+    }
+
+    static func sidewalkTexture() -> UIImage {
+        if let cached = cache["sidewalk"] {
+            return cached
+        }
+        let size = CGSize(width: 128, height: 128)
+        let image = UIGraphicsImageRenderer(size: size).image { context in
+            UIColor(hex: 0xD9C7A4).setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            UIColor(hex: 0xC4B08A, alpha: 0.7).setStroke()
+            for i in 0...4 {
+                let p = CGFloat(i) * 32
+                let v = UIBezierPath()
+                v.move(to: CGPoint(x: p, y: 0))
+                v.addLine(to: CGPoint(x: p, y: size.height))
+                v.lineWidth = 1.5
+                v.stroke()
+                let h = UIBezierPath()
+                h.move(to: CGPoint(x: 0, y: p))
+                h.addLine(to: CGPoint(x: size.width, y: p))
+                h.lineWidth = 1.5
+                h.stroke()
+            }
+        }
+        cache["sidewalk"] = image
+        return image
+    }
+
+    static func curbTexture() -> UIImage {
+        if let cached = cache["curb"] {
+            return cached
+        }
+        let size = CGSize(width: 64, height: 128)
+        let image = UIGraphicsImageRenderer(size: size).image { context in
+            for i in 0..<8 {
+                (i.isMultiple(of: 2) ? UIColor(hex: 0xF2E2B8) : UIColor(hex: 0x2C2A28)).setFill()
+                context.fill(CGRect(x: 0, y: CGFloat(i) * 16, width: size.width, height: 16))
+            }
+        }
+        cache["curb"] = image
         return image
     }
 
