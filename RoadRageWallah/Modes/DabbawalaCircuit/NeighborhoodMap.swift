@@ -232,7 +232,7 @@ struct DeliveryQuest: Equatable {
     private(set) var jobIndex: Int = 0
     private(set) var carrying: Bool = false
     private(set) var completedCount: Int = 0
-    var interactRadius: Float = 5.1
+    var interactRadius: Float = 8.6
 
     init(jobs: [DeliveryJob] = DeliveryQuest.neighborhoodJobs) {
         self.jobs = jobs
