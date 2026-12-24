@@ -155,7 +155,8 @@ final class DabbawalaCircuitSession: GameSession {
         scoring.lunchRushActive = lunchTimer > 0
         scoring.addDistance(ride.speed * dt)
         bike.position = SCNVector3(ride.x, 0, ride.z)
-        bike.eulerAngles.y = ride.heading
+        // SceneKit positive yaw turns the -Z-facing bike toward -X, so visual yaw is negated.
+        bike.eulerAngles.y = -ride.heading
         bike.applyWobble(tilt: balance.tilt, tiffinsRemaining: balance.tiffinsRemaining)
         bike.spinWheels(speed: ride.speed, dt: dt)
         bike.applyRide(
@@ -215,6 +216,7 @@ final class DabbawalaCircuitSession: GameSession {
         scene.rootNode.addChildNode(cameraNode)
 
         bike.position = SCNVector3(NeighborhoodMap.spawn.x, 0, NeighborhoodMap.spawn.z)
+        bike.eulerAngles.y = -NeighborhoodMap.spawnHeading
         scene.rootNode.addChildNode(bike)
 
         worldBuilder.populate(into: scene.rootNode)
@@ -334,9 +336,9 @@ final class DabbawalaCircuitSession: GameSession {
         let previousX = ride.x
         let previousZ = ride.z
         ride.update(steerAxis: heldSteer, deltaTime: dt)
-        if ride.x == previousX, ride.z == previousZ, ride.speed > 2 {
+        if ride.x == previousX, ride.z == previousZ, ride.speed > 2, bumpTimer <= 0 {
             balance.applyPuddle()
-            bumpTimer = max(bumpTimer, 0.25)
+            bumpTimer = 0.45
         }
     }
 
@@ -453,16 +455,20 @@ final class DabbawalaCircuitSession: GameSession {
     }
 
     private func updateCamera(dt: Float) {
-        let follow = min(1, dt * 4.6)
+        let follow = min(1, dt * 5.4)
         cameraHeading += NeighborhoodMap.wrapAngle(ride.heading - cameraHeading) * follow
-        let back: Float = 8.8
-        let camX = ride.x - sin(cameraHeading) * back
-        let camZ = ride.z + cos(cameraHeading) * back
-        cameraNode.position = SCNVector3(camX, 5.5, camZ)
+        var back: Float = 8.4
+        var camX = ride.x - sin(cameraHeading) * back
+        var camZ = ride.z + cos(cameraHeading) * back
+        while back > 3.2, !NeighborhoodMap.isOnRoad(x: camX, z: camZ) {
+            back -= 0.6
+            camX = ride.x - sin(cameraHeading) * back
+            camZ = ride.z + cos(cameraHeading) * back
+        }
+        cameraNode.position = SCNVector3(camX, 5.8, camZ)
         let lookX = ride.x + sin(ride.heading) * 7.5
         let lookZ = ride.z - cos(ride.heading) * 7.5
-        cameraNode.look(at: SCNVector3(lookX, 1.2, lookZ))
-        cameraNode.eulerAngles.z = ride.steer * -0.05
+        cameraNode.look(at: SCNVector3(lookX, 1.25, lookZ))
 
         let boostT: Float = chaiTimer > 0 ? 1 : 0
         let targetFOV = CGFloat(60 + boostT * 3)
@@ -529,7 +535,7 @@ final class DabbawalaCircuitSession: GameSession {
             quest.completedCount,
             quest.jobs.count,
             hornCooldown <= 0,
-            lightClock.phase == .red
+            lightClock.phase == .red && NeighborhoodMap.distance(fromX: ride.x, fromZ: ride.z, toX: 40, toZ: 40) < 18
         )
         DispatchQueue.main.async { [weak self] in
             guard let self, let state = self.gameState, state.phase == .playing else { return }

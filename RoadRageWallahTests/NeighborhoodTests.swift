@@ -85,7 +85,7 @@ final class NeighborhoodTests: XCTestCase {
         system.applyTurn(steer: 1, speed: 12, deltaTime: 1.0 / 60.0)
         XCTAssertGreaterThan(system.angularVelocity, 0)
         system.applyTurn(steer: -1, speed: 12, deltaTime: 1.0 / 60.0)
-        XCTAssertLessThan(system.angularVelocity, 1.18)
+        XCTAssertLessThan(system.angularVelocity, 0.72)
     }
 
     func testCatalogKeepsDashPlayableBesideTheNeighborhood() {
