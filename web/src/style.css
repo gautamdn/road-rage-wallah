@@ -27,7 +27,7 @@ body {
   user-select: none;
 }
 
-#game-canvas {
+#game-canvas, #hood-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -131,6 +131,10 @@ body {
   box-shadow: 0 8px 22px rgba(255, 184, 46, 0.35);
   cursor: pointer;
 }
+.mode-card.playable.secondary {
+  background: linear-gradient(135deg, #fff8ea, #f3e2b8);
+  box-shadow: 0 6px 16px rgba(255, 184, 46, 0.18);
+}
 .mode-card h2 { margin: 0 0 4px; font-size: 22px; }
 .mode-card p { margin: 0; font-size: 13px; font-weight: 600; opacity: 0.75; }
 .play-pill {
@@ -218,6 +222,11 @@ body {
   .balance-gauge { width: min(118px, 34vw); }
   .combo { font-size: 18px; padding: 7px 9px; }
   .hud-right { gap: 6px; }
+  .hood-mission canvas { width: 76px; height: 76px; }
+  .steer-stick { width: 96px; height: 96px; }
+  .hood-btn { padding: 9px 6px; font-size: 10px; }
+  body.mode-gully .chai-boost { transform: scale(0.82); transform-origin: bottom right; }
+  body.mode-gully .control-hint { margin-bottom: 2px; }
 }
 .hud-capsule {
   background: rgba(18, 24, 58, 0.72);
@@ -226,6 +235,7 @@ body {
   padding: 8px 12px;
 }
 .score-capsule { min-width: 92px; font-weight: 800; }
+.score-capsule .hood-only { font-size: 10px; font-weight: 700; opacity: 0.82; margin-top: 3px; }
 .score-capsule .gold { color: var(--gold); }
 .score-capsule .pin { color: #7ed0ff; }
 .balance-cluster { text-align: center; flex: 1; }
@@ -261,7 +271,9 @@ body {
 .combo.pop { transform: scale(1.22); }
 .pause-btn { width: 40px; height: 40px; color: white; font-weight: 900; }
 
-.hud-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
+.hud-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+body.mode-gully .hud-bottom { align-items: flex-end; }
+body.mode-gully .hood-touch { margin-right: auto; }
 .power-stack { display: flex; flex-direction: column; gap: 6px; }
 .chip {
   color: white;
@@ -320,6 +332,93 @@ body {
   margin: 8px 0 0;
   color: rgba(255,255,255,0.82);
   text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+.hood-mission {
+  pointer-events: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  max-width: 320px;
+}
+.hood-mission canvas {
+  width: 92px;
+  height: 92px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(18,24,58,0.72);
+}
+.mission-label { font-size: 10px; font-weight: 900; letter-spacing: 1px; color: var(--gold); }
+.mission-sub { font-size: 11px; font-weight: 700; opacity: 0.86; margin-top: 2px; }
+
+.hood-touch {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+.steer-stick {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  position: relative;
+  background: rgba(18,24,58,0.55);
+  border: 2px solid rgba(255,255,255,0.22);
+  touch-action: none;
+}
+.steer-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+}
+.hood-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(58px, 1fr));
+  gap: 6px;
+}
+.hood-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  color: white;
+  background: rgba(18,24,58,0.78);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.hood-btn:active { background: var(--marigold); color: var(--ink); }
+
+body.mode-dash .hood-only { display: none !important; }
+body.mode-gully .hood-mission { display: flex; }
+body.mode-gully .hood-touch { display: flex; }
+body.mode-gully .score-capsule .hood-only { display: block; }
+
+@media (max-width: 899px) {
+  body.mode-gully .hud { padding-bottom: 118px; }
+  body.mode-gully .hood-touch {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+  }
+  body.mode-gully .chai-boost {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+  }
+  body.mode-gully .steer-stick { width: 92px; height: 92px; }
+  body.mode-gully .control-hint { display: none; }
+}
+
+@media (min-width: 900px) {
+  body.mode-gully .hood-touch { display: none; }
 }
 
 .overlay {
@@ -424,5 +523,6 @@ body {
 .board-empty { max-width: 340px; font-weight: 600; }
 
 @media (min-width: 900px) {
-  .control-hint::after { content: "  ·  Keyboard: A/D or arrows, W jump, S steady, Shift boost, P pause"; }
+  body.mode-dash .control-hint::after { content: "  ·  Keyboard: A/D or arrows, W jump, S steady, Shift boost, P pause"; }
+  body.mode-gully .control-hint::after { content: "  ·  A/D steer, W pedal, S brake, Space jump, E steady, H horn, Shift boost"; }
 }

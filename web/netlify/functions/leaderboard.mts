@@ -1,9 +1,14 @@
 import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/functions";
 
-const MODE_ID = "dabbawala-dash";
+const MODE_IDS = new Set(["dabbawala-dash", "gully-circuit"]);
+const DEFAULT_MODE = "dabbawala-dash";
 const MAX_STORED = 80;
 const MAX_RETURNED = 20;
+
+function resolveMode(value: unknown): string {
+  return typeof value === "string" && MODE_IDS.has(value) ? value : DEFAULT_MODE;
+}
 
 interface LeaderboardEntry {
   id: string;
@@ -55,12 +60,12 @@ function asInt(value: unknown, min: number, max: number): number | null {
   return rounded;
 }
 
-async function readAll(store: ReturnType<typeof getStore>): Promise<LeaderboardEntry[]> {
+async function readAll(store: ReturnType<typeof getStore>, modeId: string): Promise<LeaderboardEntry[]> {
   const { blobs } = await store.list({ prefix: "entries/" });
   const entries: LeaderboardEntry[] = [];
   for (const blob of blobs) {
     const entry = (await store.get(blob.key, { type: "json" })) as LeaderboardEntry | null;
-    if (entry && entry.modeId === MODE_ID) entries.push(entry);
+    if (entry && entry.modeId === modeId) entries.push(entry);
   }
   entries.sort((lhs, rhs) => {
     if (lhs.score === rhs.score) return rhs.date.localeCompare(lhs.date);
@@ -73,7 +78,8 @@ export default async (req: Request, _context: Context) => {
   const store = getStore({ name: "leaderboard", consistency: "strong" });
 
   if (req.method === "GET") {
-    const entries = await readAll(store);
+    const modeId = resolveMode(new URL(req.url).searchParams.get("modeId"));
+    const entries = await readAll(store, modeId);
     return json({ entries: entries.slice(0, MAX_RETURNED), source: "netlify-blobs" });
   }
 
@@ -101,13 +107,13 @@ export default async (req: Request, _context: Context) => {
       distanceMeters,
       tiffinsRemaining,
       rankTitle: rankForScore(score),
-      modeId: MODE_ID,
+      modeId: resolveMode(body.modeId),
       date: new Date().toISOString(),
     };
 
     await store.setJSON(`entries/${entry.id}`, entry);
 
-    const entries = await readAll(store);
+    const entries = await readAll(store, entry.modeId);
     if (entries.length > MAX_STORED) {
       const extras = entries.slice(MAX_STORED);
       await Promise.all(extras.map((item) => store.delete(`entries/${item.id}`)));
