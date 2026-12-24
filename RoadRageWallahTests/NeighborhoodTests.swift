@@ -55,7 +55,7 @@ final class NeighborhoodTests: XCTestCase {
     func testDeliveryQuestRequiresPickupThenDropoff() {
         var quest = DeliveryQuest()
         XCTAssertEqual(quest.currentStop?.kind, .pickup)
-        XCTAssertEqual(quest.tryInteract(x: 0, z: 0), .none)
+        XCTAssertEqual(quest.tryInteract(x: 70, z: 10), .none)
 
         let pickup = quest.currentStop!
         XCTAssertEqual(quest.tryInteract(x: pickup.x, z: pickup.z), .pickedUp(pickup.name))
