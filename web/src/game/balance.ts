@@ -89,6 +89,18 @@ export class TiffinBalanceSystem {
     this.angularVelocity += sign * this.scaledImpulse(this.config.laneImpulse);
   }
 
+  applyTurn(steer: number, speed: number, dt: number): void {
+    if (Math.abs(steer) < 0.04 || speed < 1.2) return;
+    const impulse = steer * speed * 0.055 * dt;
+    this.angularVelocity += this.scaledImpulse(impulse);
+  }
+
+  applyBump(strength = 1.1): void {
+    const sign = this.tilt >= 0 ? 1 : -1;
+    this.angularVelocity += sign * this.scaledImpulse(strength);
+    this.tilt += sign * 0.05;
+  }
+
   applyPothole(): void {
     const sign = this.angularVelocity >= 0 ? 1 : -1;
     this.angularVelocity += sign * this.scaledImpulse(this.config.potholeImpulse);

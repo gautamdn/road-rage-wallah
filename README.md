@@ -74,7 +74,7 @@ Leaderboard scores persist locally through `LocalLeaderboardService`. `GameCente
 
 ## Web version
 
-A browser build of Stage 1 lives in [`web/`](web/). It recreates Dabbawala Dash with Three.js so the Mumbai run can be played on a phone or desktop, then hosted on Netlify.
+A browser build lives in [`web/`](web/). It includes the original Three.js **Dabbawala Dash** lane runner and **Gully Circuit**, a small open Mumbai neighborhood where the dabbawala steers through blocks, junctions, and gullies. Both modes keep the tiffin stack central and can be played on a phone or desktop.
 
 ```bash
 cd web
@@ -82,7 +82,7 @@ npm install
 npm run dev
 ```
 
-Swipe or drag on a phone, or use the keyboard on desktop. The shared leaderboard stores scores in Netlify Blobs and can attach a public X handle plus a share-to-X link. Setup notes are in [docs/web-netlify.md](docs/web-netlify.md). The iOS app, signing, and TestFlight workflow are unchanged.
+Gully Circuit uses free steering: A/D or arrows on desktop, a stick on a phone. Dabbawala Dash still uses lane swipes. The shared leaderboard stores scores in Netlify Blobs and can attach a public X handle plus a share-to-X link. Setup notes are in [docs/web-netlify.md](docs/web-netlify.md). The iOS app, signing, and TestFlight workflow are unchanged.
 
 ## TestFlight
 

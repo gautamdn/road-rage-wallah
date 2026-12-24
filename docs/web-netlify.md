@@ -1,6 +1,6 @@
 # Web version and Netlify
 
-The browser build of Road Rage Wallah lives in `web/`. It recreates Stage 1 **Dabbawala Dash** with Three.js, the Mumbai arcade HUD, and a shared leaderboard. The iOS app, signing, and TestFlight workflow are unchanged.
+The browser build of Road Rage Wallah lives in `web/`. It keeps Stage 1 **Dabbawala Dash** and adds **Gully Circuit**, a small open 3D Mumbai neighborhood with free steering, deliveries on different routes, a horn, and a red-light sprint. Both modes share the Mumbai arcade HUD. The iOS app, signing, and TestFlight workflow are unchanged.
 
 ## Play locally
 
@@ -20,6 +20,23 @@ npm run preview
 `vite preview` serves the static build only. Leaderboard writes then fall back to this browser's `localStorage` unless you run the site through Netlify (`npx netlify dev` from `web/`, or a real deploy).
 
 ## Controls
+
+### Gully Circuit
+
+| Input | Action |
+| --- | --- |
+| A / D or arrows, or the left stick | Steer and turn |
+| W / Up, or hold PEDAL | Pedal faster |
+| S / Down, or hold BRAKE | Brake; hold while slow to steady the dabbas |
+| Space or JUMP | Jump potholes and puddles |
+| E or STEADY | Steady the tiffin stack |
+| H or HORN | Honk to nudge taxis, a cow, or pedestrians |
+| Shift / B or CHAI BOOST | Cutting Chai nitro |
+| P or Escape | Pause |
+
+The bike cruises on its own. Sharp turns at speed wobble the stack. Four lunch stops can be reached by different streets and gullies.
+
+### Dabbawala Dash
 
 | Input | Action |
 | --- | --- |
@@ -42,7 +59,7 @@ Persistence:
 1. **Netlify Blobs** through `web/netlify/functions/leaderboard.mts` at `/api/leaderboard`.
 2. **This device** (`localStorage`) if the function is unavailable, so local testing still works.
 
-Blobs stores one JSON object per score under `entries/{id}` in the site-wide `leaderboard` store. The function keeps the top 80 runs and returns the top 20. Handles are validated as `A–Z`, `a–z`, `0–9`, and `_`, up to 15 characters.
+Blobs stores one JSON object per score under `entries/{id}` in the site-wide `leaderboard` store. The function keeps the top 80 runs per mode and returns the top 20. `modeId` is `dabbawala-dash` or `gully-circuit`. Handles are validated as `A–Z`, `a–z`, `0–9`, and `_`, up to 15 characters.
 
 Scores are submitted by the browser. Treat the board as a casual arcade ranking, not a cheat-proof contest.
 

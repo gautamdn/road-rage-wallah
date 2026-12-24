@@ -37,11 +37,12 @@ export function displayName(entry: Pick<LeaderboardEntry, "playerName" | "xHandl
   return entry.playerName;
 }
 
-export function shareText(entry: Pick<LeaderboardEntry, "score" | "rankTitle" | "distanceMeters">): string {
-  return `I scored ${entry.score} (${entry.rankTitle}) over ${entry.distanceMeters}m in Road Rage Wallah — Dabbawala Dash. Can you keep the dabbas stacked?`;
+export function shareText(entry: Pick<LeaderboardEntry, "score" | "rankTitle" | "distanceMeters" | "modeId">): string {
+  const mode = entry.modeId === "gully-circuit" ? "Gully Circuit" : "Dabbawala Dash";
+  return `I scored ${entry.score} (${entry.rankTitle}) over ${entry.distanceMeters}m in Road Rage Wallah — ${mode}. Can you keep the dabbas stacked?`;
 }
 
-export function shareUrl(entry: Pick<LeaderboardEntry, "score" | "rankTitle" | "distanceMeters">, pageUrl = window.location.href): string {
+export function shareUrl(entry: Pick<LeaderboardEntry, "score" | "rankTitle" | "distanceMeters" | "modeId">, pageUrl = window.location.href): string {
   const params = new URLSearchParams({
     text: shareText(entry),
     url: pageUrl.split("#")[0] ?? pageUrl,
@@ -49,18 +50,18 @@ export function shareUrl(entry: Pick<LeaderboardEntry, "score" | "rankTitle" | "
   return `https://x.com/intent/tweet?${params.toString()}`;
 }
 
-export async function fetchLeaderboard(): Promise<{ entries: LeaderboardEntry[]; source: "remote" | "local" }> {
+export async function fetchLeaderboard(modeId = MODE_ID): Promise<{ entries: LeaderboardEntry[]; source: "remote" | "local" }> {
   try {
-    const response = await fetch(`/api/leaderboard?modeId=${encodeURIComponent(MODE_ID)}`, {
+    const response = await fetch(`/api/leaderboard?modeId=${encodeURIComponent(modeId)}`, {
       headers: { accept: "application/json" },
     });
     if (!response.ok) throw new Error(`Leaderboard HTTP ${response.status}`);
     const payload = (await response.json()) as { entries?: LeaderboardEntry[] };
     const entries = Array.isArray(payload.entries) ? payload.entries : [];
     saveLocal(mergeEntries(loadLocal(), entries));
-    return { entries: topEntries(entries), source: "remote" };
+    return { entries: topEntries(entries, 20, modeId), source: "remote" };
   } catch {
-    return { entries: topEntries(loadLocal()), source: "local" };
+    return { entries: topEntries(loadLocal(), 20, modeId), source: "local" };
   }
 }
 
@@ -110,7 +111,11 @@ function loadLocal(): LeaderboardEntry[] {
 }
 
 function saveLocal(entries: LeaderboardEntry[]): void {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(topEntries(entries, 50)));
+  const kept = [
+    ...topEntries(entries, 50, "dabbawala-dash"),
+    ...topEntries(entries, 50, "gully-circuit"),
+  ];
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(kept));
 }
 
 function mergeEntries(a: LeaderboardEntry[], b: LeaderboardEntry[]): LeaderboardEntry[] {
@@ -119,9 +124,9 @@ function mergeEntries(a: LeaderboardEntry[], b: LeaderboardEntry[]): Leaderboard
   return [...map.values()];
 }
 
-function topEntries(entries: LeaderboardEntry[], limit = 20): LeaderboardEntry[] {
+function topEntries(entries: LeaderboardEntry[], limit = 20, modeId = MODE_ID): LeaderboardEntry[] {
   return entries
-    .filter((entry) => entry.modeId === MODE_ID)
+    .filter((entry) => entry.modeId === modeId)
     .sort((lhs, rhs) => {
       if (lhs.score === rhs.score) return rhs.date.localeCompare(lhs.date);
       return rhs.score - lhs.score;

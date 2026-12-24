@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#191645" />
-    <meta name="description" content="Road Rage Wallah — Dabbawala Dash. Balance the tiffin stack down a Mumbai street." />
+    <meta name="description" content="Road Rage Wallah — ride a dabbawala bicycle through a Mumbai neighborhood and keep the tiffin stack balanced." />
     <link rel="icon" href="/favicon.svg" />
     <title>Road Rage Wallah</title>
   </head>
   <body>
     <div id="app">
       <canvas id="game-canvas" aria-label="Dabbawala Dash gameplay"></canvas>
+      <canvas id="hood-canvas" class="hidden" aria-label="Gully Circuit gameplay"></canvas>
 
       <section id="screen-home" class="screen home-screen">
         <div class="home-skyline" aria-hidden="true"></div>
@@ -27,7 +28,20 @@
           </header>
 
           <div class="mode-list">
-            <button class="mode-card playable" id="play-dabbawala" type="button">
+            <button class="mode-card playable" id="play-gully" type="button">
+              <div class="bike-illustration" aria-hidden="true">
+                <span class="wheel left"></span>
+                <span class="wheel right"></span>
+                <span class="tiffins"></span>
+              </div>
+              <div>
+                <h2>Gully Circuit</h2>
+                <p>Mumbai • Steer the gullies, keep the dabbas stacked</p>
+                <span class="play-pill">▶ PLAY</span>
+              </div>
+            </button>
+
+            <button class="mode-card playable secondary" id="play-dabbawala" type="button">
               <div class="bike-illustration" aria-hidden="true">
                 <span class="wheel left"></span>
                 <span class="wheel right"></span>
@@ -35,7 +49,7 @@
               </div>
               <div>
                 <h2>Dabbawala Dash</h2>
-                <p>Mumbai • Balance the tiffin stack</p>
+                <p>Mumbai • Three-lane lunch rush</p>
                 <span class="play-pill">▶ PLAY</span>
               </div>
             </button>
@@ -44,14 +58,6 @@
               <div>
                 <h2>Airport Sprint</h2>
                 <p>Bengaluru • Beat Silk Board to the gate</p>
-              </div>
-              <span class="soon-pill">COMING SOON</span>
-            </article>
-
-            <article class="mode-card soon">
-              <div>
-                <h2>10-Min Gully Rush</h2>
-                <p>Narrow-lane scooter delivery chaos</p>
               </div>
               <span class="soon-pill">COMING SOON</span>
             </article>
@@ -66,6 +72,7 @@
           <div class="hud-capsule score-capsule">
             <div><span class="gold">★</span> <strong id="hud-score">0</strong></div>
             <div><span class="pin">●</span> <span id="hud-distance">0m</span></div>
+            <div class="hood-only" id="hud-street">Lamington Road</div>
           </div>
           <div class="balance-cluster">
             <div class="balance-label">DABBA BALANCE</div>
@@ -86,8 +93,29 @@
             <button class="hud-capsule pause-btn" id="pause-btn" type="button">||</button>
           </div>
         </div>
+        <div class="hood-mission hood-only">
+          <canvas id="minimap" width="132" height="132" aria-label="Neighborhood map"></canvas>
+          <div>
+            <div class="mission-label">NEXT DABBA</div>
+            <strong id="hud-objective">Irani Cafe</strong>
+            <div class="mission-sub" id="hud-deliveries">0 / 4 delivered</div>
+            <div class="mission-sub" id="hud-sprint"></div>
+          </div>
+        </div>
         <div class="hud-bottom">
           <div class="power-stack" id="hud-powers"></div>
+          <div id="hood-touch" class="hood-touch hood-only">
+            <div id="steer-stick" class="steer-stick" aria-label="Steer">
+              <span id="steer-knob" class="steer-knob"></span>
+            </div>
+            <div class="hood-btns">
+              <button class="hood-btn" id="hood-pedal" type="button">PEDAL</button>
+              <button class="hood-btn" id="hood-brake" type="button">BRAKE</button>
+              <button class="hood-btn" id="hood-horn" type="button">HORN</button>
+              <button class="hood-btn" id="hood-jump" type="button">JUMP</button>
+              <button class="hood-btn" id="hood-steady" type="button">STEADY</button>
+            </div>
+          </div>
           <button class="chai-boost" id="boost-btn" type="button" disabled>
             <span class="chai-ring">
               <span class="chai-glass"><span class="chai-fill" id="chai-fill"></span></span>
@@ -137,7 +165,7 @@
 
       <section id="screen-leaderboard" class="screen board-screen hidden">
         <p class="eyebrow">MUMBAI BOARD</p>
-        <h1>Dabbawala Dash</h1>
+        <h1 id="board-title">Dabbawala Dash</h1>
         <p class="board-source" id="board-source"></p>
         <div class="board-list" id="board-list"></div>
         <button class="arcade-btn plum" id="board-back" type="button">Back</button>
