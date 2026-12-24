@@ -33,6 +33,13 @@ struct SceneKitGameView: UIViewRepresentable {
             context.coordinator.lastBoostPulse = gameState.boostPulse
             context.coordinator.engine.activateBoost()
         }
+        if gameState.isOpenRide {
+            if gameState.hornPulse != context.coordinator.lastHornPulse {
+                context.coordinator.lastHornPulse = gameState.hornPulse
+                context.coordinator.input.enqueue(.tap)
+            }
+            context.coordinator.input.setHoldSteerAxis(gameState.steerHold)
+        }
         if gameState.phase == .modeSelect || gameState.phase == .gameOver || gameState.phase == .leaderboard {
             context.coordinator.stopSession()
             uiView.scene = nil
@@ -52,6 +59,7 @@ struct SceneKitGameView: UIViewRepresentable {
         let haptics = HapticsManager()
         let engine: RunnerEngine
         var lastBoostPulse = 0
+        var lastHornPulse = 0
 
         init(gameState: GameState) {
             self.gameState = gameState
@@ -92,6 +100,10 @@ struct SceneKitGameView: UIViewRepresentable {
 
         @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
             guard gameState.phase == .playing else { return }
+            if gameState.isOpenRide {
+                handleOpenRidePan(gesture)
+                return
+            }
             switch gesture.state {
             case .began:
                 panConsumed = false
@@ -117,6 +129,28 @@ struct SceneKitGameView: UIViewRepresentable {
                     panConsumed = true
                     input.enqueue(event)
                 }
+            default:
+                break
+            }
+        }
+
+        private func handleOpenRidePan(_ gesture: UIPanGestureRecognizer) {
+            switch gesture.state {
+            case .began:
+                panConsumed = false
+            case .changed:
+                let translation = gesture.translation(in: gesture.view)
+                if !panConsumed, translation.y > 28, abs(translation.y) > abs(translation.x) {
+                    panConsumed = true
+                    input.enqueue(.swipeDown)
+                    input.setSteerAxis(0)
+                    return
+                }
+                let axis = Float(max(-1, min(1, translation.x / 78)))
+                input.setSteerAxis(axis)
+            case .ended, .cancelled:
+                input.setSteerAxis(0)
+                panConsumed = false
             default:
                 break
             }

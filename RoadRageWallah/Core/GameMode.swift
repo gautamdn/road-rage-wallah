@@ -34,17 +34,25 @@ protocol GameSession: AnyObject {
 
 enum ModeCatalog {
     static let dabbawalaDash = DabbawalaDashMode()
+    static let dabbawalaCircuit = DabbawalaCircuitMode()
     static let airportSprint = AirportSprintMode()
     static let gullyRush = GullyRushMode()
 
     static var all: [any GameMode] {
-        [dabbawalaDash, airportSprint, gullyRush]
+        [dabbawalaDash, dabbawalaCircuit, airportSprint, gullyRush]
     }
 
     static func playableMode(id: String) -> (any PlayableGameMode)? {
         if id == dabbawalaDash.id {
             return dabbawalaDash
         }
+        if id == dabbawalaCircuit.id {
+            return dabbawalaCircuit
+        }
         return nil
+    }
+
+    static func isOpenRide(_ id: String) -> Bool {
+        id == dabbawalaCircuit.id
     }
 }

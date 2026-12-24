@@ -6,6 +6,7 @@ struct TiffinBalanceConfig: Equatable {
     var spring: Float = 7.4
     var damping: Float = 3.0
     var laneImpulse: Float = 1.42
+    var turnImpulse: Float = 0.72
     var potholeImpulse: Float = 1.95
     var puddleImpulse: Float = 1.18
     var steadyTiltFactor: Float = 0.62
@@ -78,6 +79,13 @@ struct TiffinBalanceSystem: Equatable {
         guard direction != 0 else { return }
         let sign: Float = direction > 0 ? 1 : -1
         angularVelocity += sign * scaledImpulse(config.laneImpulse)
+    }
+
+    /// Continuous lean from a free-steer turn. Positive steer is a right-hand turn.
+    mutating func applyTurn(steer: Float, speed: Float, deltaTime: Float) {
+        let dt = min(max(deltaTime, 0), 1.0 / 20.0)
+        let intensity = max(-1, min(1, steer)) * min(max(speed, 0) / 12.0, 1.6)
+        angularVelocity += intensity * scaledImpulse(config.turnImpulse) * dt * 5.2
     }
 
     mutating func applyPothole() {

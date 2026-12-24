@@ -15,6 +15,11 @@
 		A11CE00151DE4F0015104001 /* RideFeel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104002 /* RideFeel.swift */; };
 		A11CE00151DE4F0015104003 /* MumbaiVFX.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104004 /* MumbaiVFX.swift */; };
 		A11CE00151DE4F0015104005 /* RideFeelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11CE00151DE4F0015104006 /* RideFeelTests.swift */; };
+		B22CE00151DE4F0015104111 /* NeighborhoodMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CE00151DE4F0015104101 /* NeighborhoodMap.swift */; };
+		B22CE00151DE4F0015104112 /* NeighborhoodWorldBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CE00151DE4F0015104102 /* NeighborhoodWorldBuilder.swift */; };
+		B22CE00151DE4F0015104113 /* NeighborhoodActors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CE00151DE4F0015104103 /* NeighborhoodActors.swift */; };
+		B22CE00151DE4F0015104114 /* DabbawalaCircuitMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CE00151DE4F0015104104 /* DabbawalaCircuitMode.swift */; };
+		B22CE00151DE4F0015104115 /* NeighborhoodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CE00151DE4F0015104105 /* NeighborhoodTests.swift */; };
 		F8353628245BB6583B414BC2 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B26B74F61901EBCE09EB59F /* HapticsManager.swift */; };
 		E4E54379D6F5A96A584FB823 /* LeaderboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03B2191CFA85A632C311670 /* LeaderboardService.swift */; };
 		22FE54A41D0E4901711C1D23 /* DabbawalaDashMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */; };
@@ -70,6 +75,11 @@
 		A11CE00151DE4F0015104002 /* RideFeel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideFeel.swift; sourceTree = "<group>"; };
 		A11CE00151DE4F0015104004 /* MumbaiVFX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MumbaiVFX.swift; sourceTree = "<group>"; };
 		A11CE00151DE4F0015104006 /* RideFeelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideFeelTests.swift; sourceTree = "<group>"; };
+		B22CE00151DE4F0015104101 /* NeighborhoodMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighborhoodMap.swift; sourceTree = "<group>"; };
+		B22CE00151DE4F0015104102 /* NeighborhoodWorldBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighborhoodWorldBuilder.swift; sourceTree = "<group>"; };
+		B22CE00151DE4F0015104103 /* NeighborhoodActors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighborhoodActors.swift; sourceTree = "<group>"; };
+		B22CE00151DE4F0015104104 /* DabbawalaCircuitMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DabbawalaCircuitMode.swift; sourceTree = "<group>"; };
+		B22CE00151DE4F0015104105 /* NeighborhoodTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighborhoodTests.swift; sourceTree = "<group>"; };
 		7B26B74F61901EBCE09EB59F /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
 		D03B2191CFA85A632C311670 /* LeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardService.swift; sourceTree = "<group>"; };
 		063525C94583F4DEDD4D665C /* DabbawalaDashMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DabbawalaDashMode.swift; sourceTree = "<group>"; };
@@ -182,9 +192,21 @@
 			isa = PBXGroup;
 			children = (
 				C6EA198E1161368A4A3AAD90 /* DabbawalaDash */,
+				B22CE00151DE4F0015104120 /* DabbawalaCircuit */,
 				0EDD0144F9F15068769799C3 /* UpcomingModes.swift */,
 			);
 			path = Modes;
+			sourceTree = "<group>";
+		};
+		B22CE00151DE4F0015104120 /* DabbawalaCircuit */ = {
+			isa = PBXGroup;
+			children = (
+				B22CE00151DE4F0015104104 /* DabbawalaCircuitMode.swift */,
+				B22CE00151DE4F0015104101 /* NeighborhoodMap.swift */,
+				B22CE00151DE4F0015104102 /* NeighborhoodWorldBuilder.swift */,
+				B22CE00151DE4F0015104103 /* NeighborhoodActors.swift */,
+			);
+			path = DabbawalaCircuit;
 			sourceTree = "<group>";
 		};
 		C6EA198E1161368A4A3AAD90 /* DabbawalaDash */ = {
@@ -224,6 +246,7 @@
 				BC774EA3F57AF3909714F611 /* LaneClampingTests.swift */,
 				FFAB406D4872DED00F8063AD /* LocalLeaderboardServiceTests.swift */,
 				A11CE00151DE4F0015104006 /* RideFeelTests.swift */,
+				B22CE00151DE4F0015104105 /* NeighborhoodTests.swift */,
 			);
 			path = RoadRageWallahTests;
 			sourceTree = "<group>";
@@ -345,6 +368,10 @@
 				BA3924F81BD69F68B1D2DD99 /* MumbaiObstacleNode.swift in Sources */,
 				C1A91E70B4D24F90A8C3D1E2 /* MumbaiSignage.swift in Sources */,
 				D81D21E1A36340CE562A93C8 /* UpcomingModes.swift in Sources */,
+				B22CE00151DE4F0015104111 /* NeighborhoodMap.swift in Sources */,
+				B22CE00151DE4F0015104112 /* NeighborhoodWorldBuilder.swift in Sources */,
+				B22CE00151DE4F0015104113 /* NeighborhoodActors.swift in Sources */,
+				B22CE00151DE4F0015104114 /* DabbawalaCircuitMode.swift in Sources */,
 				01849059A5B9BCBCD51C93FA /* ContentView.swift in Sources */,
 				E3C13092D6F461B2C0E5F304 /* ArcadeTheme.swift in Sources */,
 				A5E352B4F81683D4E2071526 /* ArcadeIllustrations.swift in Sources */,
@@ -365,6 +392,7 @@
 				D62D32FA6664219B3BEB6824 /* LaneClampingTests.swift in Sources */,
 				45F0EF734104B63F9796118B /* LocalLeaderboardServiceTests.swift in Sources */,
 				A11CE00151DE4F0015104005 /* RideFeelTests.swift in Sources */,
+				B22CE00151DE4F0015104115 /* NeighborhoodTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -41,6 +41,15 @@ final class GameState: ObservableObject {
     @Published var lastRun: RunSummary?
     @Published var playerName: String = "Dabbawala"
     @Published var boostPulse: Int = 0
+    @Published var hornPulse: Int = 0
+    @Published var objectiveTitle: String = ""
+    @Published var destinationMeters: Int = 0
+    @Published var destinationBearing: Double = 0
+    @Published var deliveriesCompleted: Int = 0
+    @Published var deliveriesTotal: Int = 0
+    @Published var hornReady: Bool = true
+    @Published var trafficLightRed: Bool = false
+    @Published var steerHold: Float = 0
 
     let localLeaderboard: LocalLeaderboardService
     let gameCenter: GameCenterLeaderboardService
@@ -87,6 +96,15 @@ final class GameState: ObservableObject {
         boostPulse += 1
     }
 
+    func requestHorn() {
+        guard phase == .playing else { return }
+        hornPulse += 1
+    }
+
+    var isOpenRide: Bool {
+        ModeCatalog.isOpenRide(selectedModeId)
+    }
+
     func finishRun(reason: String) {
         crashReason = reason
         rankTitle = MumbaiRank.title(forScore: score)
@@ -131,6 +149,24 @@ final class GameState: ObservableObject {
         self.rankTitle = MumbaiRank.title(forScore: score)
     }
 
+    func applyNeighborhoodHUD(
+        objectiveTitle: String,
+        destinationMeters: Int,
+        destinationBearing: Double,
+        deliveriesCompleted: Int,
+        deliveriesTotal: Int,
+        hornReady: Bool,
+        trafficLightRed: Bool
+    ) {
+        self.objectiveTitle = objectiveTitle
+        self.destinationMeters = destinationMeters
+        self.destinationBearing = destinationBearing
+        self.deliveriesCompleted = deliveriesCompleted
+        self.deliveriesTotal = deliveriesTotal
+        self.hornReady = hornReady
+        self.trafficLightRed = trafficLightRed
+    }
+
     func submitLastRun() {
         guard let lastRun else { return }
         let name = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -162,5 +198,14 @@ final class GameState: ObservableObject {
         rankTitle = MumbaiRank.title(forScore: 0)
         crashReason = ""
         lastRun = nil
+        hornPulse = 0
+        objectiveTitle = ""
+        destinationMeters = 0
+        destinationBearing = 0
+        deliveriesCompleted = 0
+        deliveriesTotal = 0
+        hornReady = true
+        trafficLightRed = false
+        steerHold = 0
     }
 }

@@ -57,4 +57,9 @@ final class HapticsManager {
         medium.impactOccurred(intensity: 1.0)
         medium.prepare()
     }
+
+    func horn() {
+        medium.impactOccurred(intensity: 0.9)
+        medium.prepare()
+    }
 }
