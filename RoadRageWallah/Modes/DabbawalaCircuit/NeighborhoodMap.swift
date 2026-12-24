@@ -15,7 +15,7 @@ struct NeighborhoodJunction: Equatable, Hashable {
 enum NeighborhoodMap {
     static let streetsX: [Float] = [0, 40, 80]
     static let streetsZ: [Float] = [0, 40, 80]
-    static let roadHalfWidth: Float = 4.15
+    static let roadHalfWidth: Float = 4.7
     static let gullyX: Float = 20
     static let gullyHalfWidth: Float = 2.15
     static let gullyMinZ: Float = 0
@@ -132,6 +132,15 @@ enum NeighborhoodMap {
         atan2(toX - fromX, -(toZ - fromZ))
     }
 
+    /// Ease a released heading toward the nearest street axis so the rider stays on the grid.
+    static func assistHeading(_ heading: Float, deltaTime: Float) -> Float {
+        let axes: [Float] = [0, .pi / 2, .pi, -.pi / 2]
+        let nearest = axes.min { abs(wrapAngle($0 - heading)) < abs(wrapAngle($1 - heading)) } ?? heading
+        let delta = wrapAngle(nearest - heading)
+        guard abs(delta) < 0.42 else { return heading }
+        return wrapAngle(heading + delta * min(1, deltaTime * 4.2))
+    }
+
     static func wrapAngle(_ angle: Float) -> Float {
         var value = angle
         while value > Float.pi { value -= Float.pi * 2 }
@@ -158,6 +167,9 @@ struct OpenRideMotion: Equatable {
         let targetSteer = max(-1, min(1, steerAxis))
         steer += (targetSteer - steer) * min(1, dt * 10)
         heading = NeighborhoodMap.wrapAngle(heading + steer * turnRate * dt * max(speed / 10, 0.35))
+        if abs(steer) < 0.12 {
+            heading = NeighborhoodMap.assistHeading(heading, deltaTime: dt)
+        }
         let nextX = x + sin(heading) * speed * dt
         let nextZ = z - cos(heading) * speed * dt
         let resolved = NeighborhoodMap.resolveMove(fromX: x, fromZ: z, toX: nextX, toZ: nextZ)
@@ -220,7 +232,7 @@ struct DeliveryQuest: Equatable {
     private(set) var jobIndex: Int = 0
     private(set) var carrying: Bool = false
     private(set) var completedCount: Int = 0
-    var interactRadius: Float = 3.4
+    var interactRadius: Float = 5.1
 
     init(jobs: [DeliveryJob] = DeliveryQuest.neighborhoodJobs) {
         self.jobs = jobs
@@ -228,20 +240,20 @@ struct DeliveryQuest: Equatable {
 
     static let neighborhoodJobs: [DeliveryJob] = [
         DeliveryJob(
-            pickup: DeliveryStop(name: "CST TIFFIN", x: 3.2, z: 62, kind: .pickup),
-            dropoff: DeliveryStop(name: "KYANI & CO", x: 36.6, z: 3.2, kind: .dropoff)
+            pickup: DeliveryStop(name: "CST TIFFIN", x: 2.4, z: 62, kind: .pickup),
+            dropoff: DeliveryStop(name: "KYANI & CO", x: 36.8, z: 1.6, kind: .dropoff)
         ),
         DeliveryJob(
-            pickup: DeliveryStop(name: "DADAR MART", x: 43.2, z: 18, kind: .pickup),
-            dropoff: DeliveryStop(name: "REGAL CINEMA", x: 3.2, z: 18, kind: .dropoff)
+            pickup: DeliveryStop(name: "DADAR MART", x: 41.6, z: 18, kind: .pickup),
+            dropoff: DeliveryStop(name: "REGAL CINEMA", x: 2.2, z: 18, kind: .dropoff)
         ),
         DeliveryJob(
-            pickup: DeliveryStop(name: "IRANI CAFE", x: 76.8, z: 43.2, kind: .pickup),
-            dropoff: DeliveryStop(name: "LEOPOLD", x: 43.2, z: 76.8, kind: .dropoff)
+            pickup: DeliveryStop(name: "IRANI CAFE", x: 78.2, z: 41.8, kind: .pickup),
+            dropoff: DeliveryStop(name: "LEOPOLD", x: 41.8, z: 78.2, kind: .dropoff)
         ),
         DeliveryJob(
-            pickup: DeliveryStop(name: "BANDRA BOOKS", x: 3.2, z: 36.6, kind: .pickup),
-            dropoff: DeliveryStop(name: "PAREL PRESS", x: 76.8, z: 3.2, kind: .dropoff)
+            pickup: DeliveryStop(name: "BANDRA BOOKS", x: 2.2, z: 37.4, kind: .pickup),
+            dropoff: DeliveryStop(name: "PAREL PRESS", x: 78.2, z: 1.8, kind: .dropoff)
         )
     ]
 

@@ -10,6 +10,15 @@ final class NeighborhoodTests: XCTestCase {
         XCTAssertTrue(NeighborhoodMap.isOnRoad(x: NeighborhoodMap.gullyX, z: 20))
         XCTAssertFalse(NeighborhoodMap.isOnRoad(x: 20, z: 60))
         XCTAssertFalse(NeighborhoodMap.isOnRoad(x: 12, z: 20))
+        for job in DeliveryQuest.neighborhoodJobs {
+            XCTAssertTrue(NeighborhoodMap.isOnRoad(x: job.pickup.x, z: job.pickup.z), job.pickup.name)
+            XCTAssertTrue(NeighborhoodMap.isOnRoad(x: job.dropoff.x, z: job.dropoff.z), job.dropoff.name)
+        }
+    }
+
+    func testReleasedHeadingEasesBackTowardTheStreetAxis() {
+        let assisted = NeighborhoodMap.assistHeading(0.28, deltaTime: 1.0 / 20.0)
+        XCTAssertLessThan(abs(assisted), 0.28)
     }
 
     func testResolveMoveSlidesAlongTheCurbInsteadOfEnteringABlock() {

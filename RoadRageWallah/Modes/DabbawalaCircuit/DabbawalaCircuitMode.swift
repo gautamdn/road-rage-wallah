@@ -460,7 +460,7 @@ final class DabbawalaCircuitSession: GameSession {
         var back: Float = 8.4
         var camX = ride.x - sin(cameraHeading) * back
         var camZ = ride.z + cos(cameraHeading) * back
-        while back > 3.2, !NeighborhoodMap.isOnRoad(x: camX, z: camZ) {
+        while back > 2.6, !NeighborhoodMap.isOnRoad(x: camX, z: camZ) {
             back -= 0.6
             camX = ride.x - sin(cameraHeading) * back
             camZ = ride.z + cos(cameraHeading) * back
