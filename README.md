@@ -25,6 +25,8 @@ Rank titles:
 | 2200–4999 | Lower Parel Pro |
 | 5000+ | Churchgate Legend |
 
+**Dabbawala Circuit** is a separate Mode Select entry: a small open 3D Mumbai neighborhood with free steering, junctions, a gully, and lunch pickups / drop-offs. Dabbawala Dash stays the lane-based Stage 1 run.
+
 Stage 2 **Airport Sprint — Bengaluru** and Stage 3 **10-Min Gully Rush** appear in Mode Select as Coming Soon.
 
 ## Requirements
@@ -64,6 +66,7 @@ RoadRageWallah/
     LeaderboardService.swift    Local UserDefaults board + Game Center stub
   Modes/
     DabbawalaDash/              Fully playable Stage 1 mode
+    DabbawalaCircuit/           Open 3D neighborhood slice with free steering
     UpcomingModes.swift         Stage 2 / Stage 3 metadata
   Views/                        Mode select, SceneKit host, HUD, game over, leaderboard, arcade theme
 RoadRageWallahTests/            Balance, scoring, lanes, leaderboard
@@ -85,9 +88,11 @@ In Xcode, choose Product → Test, or:
 xcodebuild test -scheme RoadRageWallah -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
-Coverage includes `TiffinBalanceSystem`, scoring / combo / Mumbai ranks, lane clamping, ride feel (lane spring, speed ramp, world-X collisions, swipe classification), and `LocalLeaderboardService`.
+Coverage includes `TiffinBalanceSystem`, scoring / combo / Mumbai ranks, lane clamping, ride feel (lane spring, speed ramp, world-X collisions, swipe classification), neighborhood roads / deliveries / horn timing, and `LocalLeaderboardService`.
 
 ## Controls reminder
+
+Dabbawala Dash:
 
 | Input | Action |
 | --- | --- |
@@ -95,4 +100,14 @@ Coverage includes `TiffinBalanceSystem`, scoring / combo / Mumbai ranks, lane cl
 | Swipe up | Jump |
 | Swipe down | Steady tiffins |
 | Tap / BOOST | Cutting Chai nitro |
+| PAUSE | Hold the run |
+
+Dabbawala Circuit:
+
+| Input | Action |
+| --- | --- |
+| Drag left / right, or hold ◀ ▶ | Steer through streets, junctions, and the gully |
+| Swipe down | Steady tiffins |
+| HORN or tap | Nudge a scooter, cow, or pedestrian ahead |
+| BOOST | Cutting Chai nitro |
 | PAUSE | Hold the run |

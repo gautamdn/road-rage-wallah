@@ -19,9 +19,16 @@ struct ModeSelectView: View {
                     .padding(.top, 18)
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 14) {
-                        DabbawalaModeCard {
-                            gameState.startRun(modeId: DabbawalaDashMode.modeId)
-                        }
+                        DabbawalaModeCard(
+                            title: "Dabbawala Dash",
+                            subtitle: "Mumbai • Balance the tiffin stack",
+                            action: { gameState.startRun(modeId: DabbawalaDashMode.modeId) }
+                        )
+                        DabbawalaModeCard(
+                            title: "Dabbawala Circuit",
+                            subtitle: "Mumbai • Steer the open neighborhood",
+                            action: { gameState.startRun(modeId: DabbawalaCircuitMode.modeId) }
+                        )
                         ComingSoonModeCard(
                             title: ModeCatalog.airportSprint.title,
                             subtitle: "Bengaluru • Beat Silk Board to the gate",
@@ -102,6 +109,8 @@ struct ModeSelectView: View {
 }
 
 private struct DabbawalaModeCard: View {
+    let title: String
+    let subtitle: String
     let action: () -> Void
 
     var body: some View {
@@ -110,10 +119,10 @@ private struct DabbawalaModeCard: View {
                 TiffinBicycleIllustration()
                     .frame(width: 86, height: 78)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Dabbawala Dash")
+                    Text(title)
                         .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .foregroundColor(ArcadeTheme.ink)
-                    Text("Mumbai • Balance the tiffin stack")
+                    Text(subtitle)
                         .font(.system(.footnote, design: .rounded).weight(.semibold))
                         .foregroundColor(ArcadeTheme.ink.opacity(0.7))
                     playPill

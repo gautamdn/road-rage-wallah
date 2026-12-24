@@ -22,6 +22,9 @@ struct GameOverView: View {
                 statRow("Distance", "\(gameState.lastRun?.distanceMeters ?? gameState.distanceMeters) m")
                 statRow("Tiffins left", "\(gameState.lastRun?.tiffinsRemaining ?? gameState.tiffinsRemaining)")
                 statRow("Best combo", "x\(gameState.lastRun?.bestCombo ?? gameState.bestCombo)")
+                if gameState.lastRun?.modeId == DabbawalaCircuitMode.modeId {
+                    statRow("Deliveries", "\(gameState.deliveriesCompleted)/\(max(gameState.deliveriesTotal, 1))")
+                }
             }
             .padding(16)
             .background(

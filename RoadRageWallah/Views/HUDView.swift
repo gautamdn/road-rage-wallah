@@ -7,8 +7,16 @@ struct HUDView: View {
     var body: some View {
         VStack(spacing: 0) {
             topRow
+            if gameState.isOpenRide {
+                neighborhoodBanner
+                    .padding(.top, 8)
+            }
             Spacer()
                 .allowsHitTesting(false)
+            if gameState.isOpenRide {
+                neighborhoodControls
+                    .padding(.bottom, 8)
+            }
             bottomRow
         }
         .padding(.horizontal, 14)
@@ -116,6 +124,87 @@ struct HUDView: View {
                 timerChip(label: "CUTTING CHAI", remaining: gameState.chaiBoostRemaining, color: Color(hex: 0xD4842A))
             }
         }
+    }
+
+    private var neighborhoodBanner: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "location.north.fill")
+                .font(.system(size: 16, weight: .black))
+                .foregroundColor(ArcadeTheme.wallahGold)
+                .rotationEffect(.radians(gameState.destinationBearing))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(gameState.objectiveTitle.isEmpty ? "RIDE THE GRID" : gameState.objectiveTitle)
+                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .foregroundColor(.white)
+                Text("\(gameState.destinationMeters)m  •  \(gameState.deliveriesCompleted)/\(max(gameState.deliveriesTotal, 4)) drops")
+                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .foregroundColor(.white.opacity(0.82))
+            }
+            Spacer(minLength: 0)
+            if gameState.trafficLightRed {
+                Text("RED LIGHT")
+                    .font(.system(size: 10, weight: .black, design: .rounded))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(ArcadeTheme.danger.opacity(0.92)))
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(hudCapsule)
+        .allowsHitTesting(false)
+    }
+
+    private var neighborhoodControls: some View {
+        HStack(alignment: .bottom) {
+            HStack(spacing: 10) {
+                steerButton(title: "◀", axis: -1)
+                steerButton(title: "▶", axis: 1)
+            }
+            Spacer()
+            Button {
+                gameState.requestHorn()
+            } label: {
+                VStack(spacing: 4) {
+                    Text("HORN")
+                        .font(.system(size: 12, weight: .black, design: .rounded))
+                    Text("OK")
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                }
+                .foregroundColor(.white)
+                .frame(width: 64, height: 64)
+                .background(
+                    Circle()
+                        .fill(ArcadeTheme.navyGlass.opacity(0.78))
+                        .overlay(Circle().stroke(ArcadeTheme.wallahGold.opacity(gameState.hornReady ? 0.9 : 0.3), lineWidth: 3))
+                )
+            }
+            .disabled(!gameState.hornReady)
+        }
+    }
+
+    private func steerButton(title: String, axis: Float) -> some View {
+        Text(title)
+            .font(.system(size: 22, weight: .black, design: .rounded))
+            .foregroundColor(.white)
+            .frame(width: 62, height: 62)
+            .background(
+                Circle()
+                    .fill(ArcadeTheme.navyGlass.opacity(0.78))
+                    .overlay(Circle().stroke(Color.white.opacity(0.18), lineWidth: 1))
+            )
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in
+                        gameState.steerHold = axis
+                    }
+                    .onEnded { _ in
+                        if gameState.steerHold == axis {
+                            gameState.steerHold = 0
+                        }
+                    }
+            )
     }
 
     private var chaiBoostButton: some View {

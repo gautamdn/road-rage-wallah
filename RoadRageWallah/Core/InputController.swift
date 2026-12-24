@@ -14,12 +14,34 @@ final class InputController {
     static let laneSpacing: Float = 2.4
 
     private var queue: [GameInput] = []
+    private var steerAxis: Float = 0
+    private var holdSteerAxis: Float = 0
     private let lock = NSLock()
 
     func enqueue(_ input: GameInput) {
         lock.lock()
         queue.append(input)
         lock.unlock()
+    }
+
+    /// Analog steer for the open neighborhood. -1 is left, +1 is right.
+    func setSteerAxis(_ value: Float) {
+        lock.lock()
+        steerAxis = max(-1, min(1, value))
+        lock.unlock()
+    }
+
+    func setHoldSteerAxis(_ value: Float) {
+        lock.lock()
+        holdSteerAxis = max(-1, min(1, value))
+        lock.unlock()
+    }
+
+    func currentSteerAxis() -> Float {
+        lock.lock()
+        let value = abs(holdSteerAxis) > abs(steerAxis) ? holdSteerAxis : steerAxis
+        lock.unlock()
+        return value
     }
 
     func drain() -> [GameInput] {
@@ -33,6 +55,8 @@ final class InputController {
     func reset() {
         lock.lock()
         queue.removeAll()
+        steerAxis = 0
+        holdSteerAxis = 0
         lock.unlock()
     }
 

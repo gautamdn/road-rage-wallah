@@ -45,7 +45,9 @@ struct ContentView: View {
                 Text("Dabbas Holding")
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
-                Text("The tiffin stack is steady. Ride when you are ready.")
+                Text(gameState.isOpenRide
+                     ? "Drag to steer, swipe down to steady the dabbas, and tap HORN to clear the street."
+                     : "The tiffin stack is steady. Ride when you are ready.")
                     .font(.system(.body, design: .rounded))
                     .foregroundColor(.white.opacity(0.85))
                     .multilineTextAlignment(.center)

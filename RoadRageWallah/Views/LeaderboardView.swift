@@ -3,8 +3,16 @@ import SwiftUI
 struct LeaderboardView: View {
     @EnvironmentObject private var gameState: GameState
 
+    private var boardModeId: String {
+        gameState.lastRun?.modeId ?? gameState.selectedModeId
+    }
+
+    private var boardTitle: String {
+        boardModeId == DabbawalaCircuitMode.modeId ? "Dabbawala Circuit" : "Dabbawala Dash"
+    }
+
     private var entries: [LeaderboardEntry] {
-        gameState.localLeaderboard.topEntries(modeId: DabbawalaDashMode.modeId, limit: 20)
+        gameState.localLeaderboard.topEntries(modeId: boardModeId, limit: 20)
     }
 
     var body: some View {
@@ -13,7 +21,7 @@ struct LeaderboardView: View {
                 .font(.system(size: 14, weight: .black, design: .rounded))
                 .tracking(2.4)
                 .foregroundColor(ArcadeTheme.wallahGold)
-            Text("Dabbawala Dash")
+            Text(boardTitle)
                 .font(.system(size: 32, weight: .black, design: .rounded))
                 .foregroundColor(.white)
                 .shadow(color: Color.black.opacity(0.3), radius: 0, y: 3)

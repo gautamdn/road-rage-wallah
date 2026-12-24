@@ -52,6 +52,10 @@ struct RunScoring: Equatable {
     mutating func resetCombo() {
         combo = 1
     }
+
+    mutating func scoreBonus(_ points: Int) {
+        score += max(points, 0)
+    }
 }
 
 enum MumbaiPalette {
